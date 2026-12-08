@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tool-shortlist"
+version = "0.1.0"
+description = "Which of Stripe's 612 API operations should an agent see? Shortlisting strategies measured on 329 requests in user language"
+requires-python = ">=3.10"
+dependencies = ["numpy", "scipy", "scikit-learn>=1.5", "matplotlib", "tiktoken", "psutil"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools]
+packages = ["tool_shortlist"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]

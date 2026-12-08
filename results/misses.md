@@ -1,0 +1,93 @@
+# Misses at k=10 (chosen strategy; generated)
+
+## hybrid+glossary / dev
+- t002 rank=24 gold=GetCustomersCustomer :: what do we know about cus_Wk81Ld? address, email, all of it
+  - top5: PostCustomersCustomerSourcesId, PostCustomersCustomerCardsId, PostCustomersCustomerBankAccountsId, GetCustomers, PostCustomers
+- t006 rank=19 gold=PostCustomersCustomer :: The buyer cus_Sh1pTo moved; put Flat 4B, MG Road, Pune as their shipping address
+  - top5: PostCustomersCustomerSourcesId, PostCustomersCustomerCardsId, PostCustomersCustomerBankAccountsId, PostCustomers, GetCustomersCustomer
+- t008 rank=16 gold=GetCustomers :: Give me everyone who has bought from us, newest first
+  - top5: GetQuotesQuoteLineItems, GetPaymentLinksPaymentLinkLineItems, GetCheckoutSessionsSessionLineItems, GetTaxTransactionsTransactionLineItems, GetTaxCalculationsCalculationLineItems
+- t024 rank=62 gold=PostPaymentIntents|PostCharges :: Take 1,499 rupees from a shopper for order #5512
+  - top5: GetPaymentIntents, GetApplicationFees, GetClimateOrdersOrder, PostClimateOrdersOrder, GetPaymentIntentsIntentAmountDetailsLineItems
+- t025 rank=128 gold=PostPaymentIntents|PostCharges :: bill the buyer's card 2,000 rupees for their cart
+  - top5: GetCustomersCustomerPaymentMethodsPaymentMethod, PostTerminalReadersReaderSetReaderDisplay, GetCustomersCustomerPaymentMethods, PostCustomersCustomerCards, PostCustomersCustomerSources
+- t036 rank=31 gold=PostPaymentMethods :: Turn raw card details from our PCI vault into a reusable Stripe object
+  - top5: GetPaymentLinksPaymentLink, GetPaymentLinks, GetSourcesSource, GetFilesFile, GetChargesCharge
+- t038 rank=20 gold=GetCharges|GetPaymentIntents :: List yesterday's card transactions
+  - top5: GetCustomersCustomerCashBalanceTransactions, GetIssuingTransactionsTransaction, GetFinancialConnectionsTransactions, GetSourcesSourceSourceTransactions, GetIssuingTransactions
+- t044 rank=42 gold=PostRefunds :: Return half of what we took on pi_3HalfM3 to the buyer
+  - top5: GetPaymentIntents, GetPaymentIntentsIntent, PostTerminalReadersReaderConfirmPaymentIntent, PostSetupIntentsIntent, PostTerminalReadersReaderProcessPaymentIntent
+- t045 rank=35 gold=PostRefunds|PostChargesChargeRefunds|PostChargesChargeRefund :: customer says the shoes didn't fit, send them back their 2,300 rupees
+  - top5: GetTransfersTransferReversalsId, PostInvoicesInvoiceSend, PostRefundsRefundCancel, GetTransfersIdReversals, PostTransfersTransferReversalsId
+- t061 rank=145 gold=GetBalance :: can we afford to send out 5 lakh today? how much is ready to withdraw
+  - top5: GetPayoutsPayout, PostPayoutsPayoutCancel, PostPayoutsPayout, GetPayouts, PostPayoutsPayoutReverse
+- t063 rank=42 gold=GetBalanceTransactions|GetBalanceHistory :: why is our available amount lower than sales? show fees and holds line by line
+  - top5: GetInvoicesInvoiceLines, PostInvoicesInvoiceUpdateLines, GetCreditNotesPreviewLines, PostInvoicesInvoiceRemoveLines, PostInvoicesInvoiceAddLines
+- t068 rank=12 gold=PostPayouts :: withdraw today's earnings to the company bank
+  - top5: GetPayoutsPayout, PostPayoutsPayoutCancel, PostPayoutsPayout, PostAccountsAccountExternalAccounts, GetPayouts
+- t069 rank=18 gold=GetPayouts :: When did money last land in our bank from Stripe, and how much?
+  - top5: PostPayouts, PostTransfers, PostTaxCalculations, GetTransfersTransfer, GetTopupsTopup
+- t085 rank=11 gold=GetSubscriptionsSearch|GetSubscriptions :: Which recurring plans are past due right now?
+  - top5: GetPlansPlan, GetPlans, PostPlans, DeletePlansPlan, PostPlansPlan
+- t094 rank=11 gold=GetSubscriptionSchedules :: Which plan changes are set to kick in next month?
+  - top5: PostCustomersCustomerSubscriptionsSubscriptionExposedId, PostPlansPlan, PostSubscriptionsSubscriptionExposedId, PostPricesPrice, GetPlansPlan
+- t106 rank=26 gold=GetInvoices|GetInvoicesSearch :: which bills went unpaid last month
+  - top5: GetEventsId, PostAccountsAccountPeople, PostAccountsAccountPersons, GetPricesPrice, PostAccountsAccountPersonsPerson
+- t119 rank=13 gold=PostCreditNotes :: Reduce the amount owed on in_1CnS1 by 500 rupees because of a late delivery
+  - top5: GetCreditNotes, GetCreditNotesPreview, GetInvoicesInvoice, GetCreditNotesId, PostInvoicesInvoiceUpdateLines
+- t121 rank=88 gold=GetCreditNotesPreview :: Before issuing it, show me what a 300 rupee reduction on in_1PvU3 would look like
+  - top5: PostInvoicesInvoiceFinalize, GetInvoicesInvoice, PostInvoicesInvoice, GetInvoicePaymentsInvoicePayment, PostInvoicesInvoicePay
+- t149 rank=13 gold=PostCheckoutSessions :: Give me a hosted page URL where the shopper can enter card details and buy two T-shirts
+  - top5: GetCheckoutSessionsSessionLineItems, GetCheckoutSessionsSession, GetCheckoutSessions, GetPaymentLinksPaymentLinkLineItems, PostAccountLinks
+- t150 rank=26 gold=PostCheckoutSessions :: I need a one-time URL to collect 3,500 rupees for a workshop seat
+  - top5: PostAccountLinks, PostPrices, PostChargesChargeCapture, PostTerminalReadersReaderCollectInputs, PostTerminalReadersReaderCollectPaymentMethod
+- t184 rank=12 gold=DeleteAccountsAccount :: Close and remove seller acct_1RmZ5 from our platform
+  - top5: GetAccounts, PostAccountsAccountLoginLinks, DeleteAccountsAccountBankAccountsId, GetAccountsAccount, PostAccountsAccountReject
+- t191 rank=16 gold=PostAccountsAccountPersons|PostAccountsAccountPeople :: Add the company's CFO as a representative for seller acct_1CfG3
+  - top5: DeleteAccountsAccountPeoplePerson, GetAccountsAccountPersonsPerson, GetAccountsAccountPeoplePerson, DeleteAccountsAccountPersonsPerson, GetAccountsAccountPeople
+- t241 rank=17 gold=GetIssuingAuthorizations :: Show purchases on company spend instruments that are waiting for a yes or no
+  - top5: GetIssuingCardsCard, GetIssuingTransactionsTransaction, PostTestHelpersIssuingCardsCardShippingReturn, PostTestHelpersIssuingCardsCardShippingFail, PostTestHelpersIssuingCardsCardShippingShip
+- t244 rank=46 gold=PostIssuingDisputes :: Our employee was charged twice by a vendor on company plastic; raise a complaint with the network
+  - top5: PostTestHelpersIssuingSettlements, PostIssuingDisputesDisputeSubmit, GetIssuingCardsCard, GetIssuingCardholdersCardholder, PostIssuingCardholders
+- t293 rank=15 gold=GetCountrySpecs|GetCountrySpecsCountry :: What currencies and payment methods can a seller based in Singapore accept?
+  - top5: GetAccountsAccountCapabilitiesCapability, PostTreasuryOutboundPayments, PostTreasuryOutboundTransfers, PostTopups, GetAccountsAccountCapabilities
+- t311 rank=17 gold=DeleteCustomersCustomer :: End every recurring plan for client cus_MxC8 and then erase them from our records
+  - top5: DeleteCustomersCustomerSubscriptionsSubscriptionExposedIdDiscount, GetCustomersCustomerSubscriptionsSubscriptionExposedId, GetCustomersCustomerSubscriptionsSubscriptionExposedIdDiscount, GetPlansPlan, GetPlans
+
+## hybrid+glossary / heldout
+- t031 rank=17 gold=GetPaymentIntentsSearch|GetPaymentIntents :: Find every attempt to charge someone tagged with order_id 7781 in metadata
+  - top5: GetCharges, PostChargesChargeDispute, PostChargesChargeRefundsRefund, PostChargesCharge, GetChargesChargeDispute
+- t035 rank=23 gold=GetPaymentIntents|GetCharges :: Show checkout attempts that are still waiting for the shopper to act
+  - top5: GetCheckoutSessionsSession, GetCheckoutSessions, PostCheckoutSessionsSession, PostCheckoutSessionsSessionExpire, GetCheckoutSessionsSessionLineItems
+- t078 rank=15 gold=PostSubscriptions|PostCustomersCustomerSubscriptions :: Sign client cus_9QrF up for the monthly Pro plan, price_ProM1
+  - top5: GetCustomersCustomerSubscriptionsSubscriptionExposedId, GetCustomersCustomerSubscriptionsSubscriptionExposedIdDiscount, GetSubscriptions, DeleteCustomersCustomerSubscriptionsSubscriptionExposedIdDiscount, PostCustomersCustomerSubscriptionsSubscriptionExposedId
+- t084 rank=12 gold=PostSubscriptionsSubscriptionExposedId :: Move sub_1UpM8 from the Basic tier to the Pro tier starting next cycle
+  - top5: GetSubscriptionItems, PostSubscriptionsSubscriptionResume, PostCustomersCustomerSubscriptionsSubscriptionExposedId, DeleteSubscriptionItemsItem, PostPlans
+- t091 rank=14 gold=PostSubscriptionSchedules :: Set up a plan change that switches the client to annual billing on 1 March
+  - top5: PostSubscriptionsSubscriptionExposedId, PostSubscriptionsSubscriptionMigrate, PostPlansPlan, PostCustomersCustomerSubscriptionsSubscriptionExposedId, PostCustomersCustomerSubscriptions
+- t110 rank=18 gold=GetInvoicesInvoiceLines :: List each charge that makes up in_1LsH1
+  - top5: GetInvoiceitems, GetInvoiceitemsInvoiceitem, DeleteInvoiceitemsInvoiceitem, PostInvoiceitems, GetInvoices
+- t194 rank=21 gold=PostAccountSessions :: Embed the onboarding widget for seller acct_1EmK6 directly inside our app
+  - top5: PostAccounts, GetAccountsAccount, GetAccounts, PostAccountsAccountLoginLinks, PostAccountsAccount
+- t196 rank=27 gold=PostAccountsAccount :: Update seller acct_1UpL7's support phone number
+  - top5: GetAccountsAccountBankAccountsId, DeleteAccountsAccountBankAccountsId, PostAccountsAccountBankAccounts, GetAccountsAccount, PostAccountsAccountPersonsPerson
+- t235 rank=22 gold=PostIssuingCards :: physical company plastic for the sales team lead, shipped to the office
+  - top5: GetIssuingPhysicalBundlesPhysicalBundle, PostTestHelpersIssuingCardsCardShippingShip, GetIssuingPhysicalBundles, GetTaxSettings, PostIssuingPersonalizationDesigns
+- t289 rank=14 gold=PostQuotes :: the sales team needs a formal offer document for a 3-year deal with Acme
+  - top5: GetQuotesQuotePdf, GetQuotesQuote, PostQuotesQuoteAccept, PostQuotesQuoteCancel, GetQuotes
+- t297 rank=32 gold=PostTestHelpersIssuingAuthorizations :: Simulate a staff member buying coffee with company plastic ic_1SimV1 in the sandbox
+  - top5: PostTestHelpersIssuingCardsCardShippingReturn, PostTestHelpersIssuingCardsCardShippingDeliver, PostTestHelpersIssuingCardsCardShippingFail, PostTestHelpersIssuingCardsCardShippingShip, PostTestHelpersIssuingSettlementsSettlementComplete
+- t305 rank=17 gold=PostFinancialConnectionsSessions|PostLinkAccountSessions :: Let a buyer connect their bank login so we can read their balance before debiting
+  - top5: GetLinkedAccounts, GetLinkedAccountsAccount, GetFinancialConnectionsSessionsSession, GetFinancialConnectionsAccounts, GetFinancialConnectionsTransactions
+- t310 rank=25 gold=PostRefunds|PostChargesChargeRefunds|PostChargesChargeRefund :: Give the money back for the most recent order from rahul@example.com
+  - top5: GetRefunds, GetApplicationFeesFeeRefundsId, GetChargesChargeRefunds, GetRefundsRefund, GetBalanceHistory
+- t318 rank=45 gold=PostSubscriptionsSubscriptionPause :: Put every active plan of client cus_PsF2 on hold
+  - top5: GetCustomersCustomerSubscriptions, DeleteCustomersCustomer, GetEntitlementsActiveEntitlements, GetCustomersCustomerTaxIds, GetCustomers
+- t320 rank=13 gold=PostTransfersIdReversals :: The marketplace order was returned: give the buyer their money and pull the seller's share back
+  - top5: GetTransfersTransferReversalsId, GetRefundsRefund, PostTransfersTransferReversalsId, GetRefunds, GetChargesChargeRefundsRefund
+- t323 rank=12 gold=PostPaymentMethodsPaymentMethodDetach :: Remove every saved card of client cus_CdJ5 that expires this year
+  - top5: GetCustomersCustomerPaymentMethods, DeleteCustomersCustomerCardsId, GetCustomersCustomerPaymentMethodsPaymentMethod, DeleteCustomersCustomerDiscount, GetPaymentMethods
+- t326 rank=18 gold=PostCreditNotes :: The client was overbilled by 1,000 rupees on their last bill; fix it with an adjustment
+  - top5: GetCreditNotesId, PostCreditNotesId, GetCreditNotes, PostCreditNotesIdVoid, PostSubscriptionsSubscriptionExposedId
+- t327 rank=14 gold=PostSubscriptions|PostCustomersCustomerSubscriptions :: Sign up the new client Meera (meera@example.com) for the Team tier
+  - top5: PostPrices, GetCustomersCustomerSubscriptionsSubscriptionExposedId, GetPricesPrice, DeleteCustomersCustomerSubscriptionsSubscriptionExposedIdDiscount, GetCustomersCustomerSubscriptionsSubscriptionExposedIdDiscount

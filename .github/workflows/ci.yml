@@ -1,0 +1,39 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]"
+      - run: python -m tool_shortlist fetch
+      - run: python -m pytest -q
+
+  eval:
+    # Downloads the pinned spec (sha256 checked), re-runs every strategy and checks recall matches the committed results.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - run: cp results/retrieval.json /tmp/committed.json
+      - run: python -m tool_shortlist fetch
+      - run: python -m tool_shortlist eval
+      - name: recall is reproduced exactly, and the gap is what the README says
+        run: |
+          python - <<'PY'
+          import json
+          old = json.load(open("/tmp/committed.json"))
+          new = json.load(open("results/retrieval.json"))
+          key = lambda r: {(s["strategy"], s["split"]): [s[f"r@{k}"] for k in (1, 5, 10, 20)] for s in r["strategies"]}
+          assert key(old) == key(new), (key(old), key(new))
+          assert old["all_tools"] == new["all_tools"] and old["chosen_for_llm"] == new["chosen_for_llm"]
+          held = {s["strategy"]: s for s in new["strategies"] if s["split"] == "heldout"}
+          assert held["bm25"]["r@10"] < 0.35 and held[new["chosen_for_llm"]]["r@10"] > 0.80
+          print("reproduced:", {k: v["r@10"] for k, v in held.items()}, "peak RSS MB", new["run"]["peak_rss_mb"])
+          PY

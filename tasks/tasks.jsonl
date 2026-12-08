@@ -1,0 +1,329 @@
+{"id": "t001", "split": "heldout", "text": "Show me the profile we have on file for buyer cus_NfJ3kQ2a", "gold": ["GetCustomersCustomer"], "tags": [], "args": {"customer": "cus_NfJ3kQ2a"}}
+{"id": "t002", "split": "dev", "text": "what do we know about cus_Wk81Ld? address, email, all of it", "gold": ["GetCustomersCustomer"], "tags": [], "args": {"customer": "cus_Wk81Ld"}}
+{"id": "t003", "split": "heldout", "text": "Add a new shopper named Priya Raman with email priya@example.com to our records", "gold": ["PostCustomers"], "tags": []}
+{"id": "t004", "split": "heldout", "text": "new client signing up: Arjun Mehta, arjun@example.com, phone +91 98450 00000. save him so we can bill him later", "gold": ["PostCustomers"], "tags": []}
+{"id": "t005", "split": "heldout", "text": "Change the email address of client cus_P0aZ81mX to new.address@example.com", "gold": ["PostCustomersCustomer"], "tags": [], "args": {"customer": "cus_P0aZ81mX"}}
+{"id": "t006", "split": "dev", "text": "The buyer cus_Sh1pTo moved; put Flat 4B, MG Road, Pune as their shipping address", "gold": ["PostCustomersCustomer"], "tags": [], "args": {"customer": "cus_Sh1pTo"}}
+{"id": "t007", "split": "heldout", "text": "Permanently remove client cus_Lm28dQ from our books, they asked us to erase them", "gold": ["DeleteCustomersCustomer"], "tags": [], "args": {"customer": "cus_Lm28dQ"}}
+{"id": "t008", "split": "dev", "text": "Give me everyone who has bought from us, newest first", "gold": ["GetCustomers"], "tags": []}
+{"id": "t009", "split": "heldout", "text": "Look up which shopper has the email rahul.k@example.com", "gold": ["GetCustomersSearch", "GetCustomers"], "tags": ["ambiguous"]}
+{"id": "t010", "split": "dev", "text": "find buyers whose name starts with 'Kumar' and who signed up this year", "gold": ["GetCustomersSearch", "GetCustomers"], "tags": ["ambiguous"]}
+{"id": "t011", "split": "heldout", "text": "Give client cus_X1aB a store credit of 500 rupees they can use on the next bill", "gold": ["PostCustomersCustomerBalanceTransactions"], "tags": [], "args": {"customer": "cus_X1aB", "amount": -50000, "currency": "inr"}}
+{"id": "t012", "split": "dev", "text": "History of credit adjustments on the prepaid ledger of client cus_Ab12Q", "gold": ["GetCustomersCustomerBalanceTransactions"], "tags": [], "args": {"customer": "cus_Ab12Q"}}
+{"id": "t013", "split": "dev", "text": "Which saved cards and wallets does client cus_Zz9Kp have on file?", "gold": ["GetCustomersCustomerPaymentMethods"], "tags": [], "args": {"customer": "cus_Zz9Kp"}}
+{"id": "t014", "split": "dev", "text": "Stop the promotional markdown that client cus_K2mN currently gets", "gold": ["DeleteCustomersCustomerDiscount"], "tags": [], "args": {"customer": "cus_K2mN"}}
+{"id": "t015", "split": "heldout", "text": "Record the GST number 29ABCDE1234F1Z5 for client cus_T5gS", "gold": ["PostCustomersCustomerTaxIds"], "tags": [], "args": {"customer": "cus_T5gS", "type": "in_gst", "value": "29ABCDE1234F1Z5"}}
+{"id": "t016", "split": "dev", "text": "What VAT or GST registrations have we stored for client cus_77Hq?", "gold": ["GetCustomersCustomerTaxIds"], "tags": [], "args": {"customer": "cus_77Hq"}}
+{"id": "t017", "split": "heldout", "text": "How much unapplied money from wire deposits is sitting with us for client cus_Q1wE?", "gold": ["GetCustomersCustomerCashBalance"], "tags": [], "args": {"customer": "cus_Q1wE"}}
+{"id": "t018", "split": "dev", "text": "Give client cus_W4rT the virtual account number and IFSC they should wire money to", "gold": ["PostCustomersCustomerFundingInstructions"], "tags": []}
+{"id": "t019", "split": "heldout", "text": "Which recurring plans is client cus_R3dX currently enrolled in?", "gold": ["GetCustomersCustomerSubscriptions", "GetSubscriptions"], "tags": ["ambiguous"]}
+{"id": "t020", "split": "dev", "text": "Issue a short-lived client secret so the embedded pricing table can recognise the logged-in shopper", "gold": ["PostCustomerSessions"], "tags": []}
+{"id": "t021", "split": "heldout", "text": "Change client cus_Cr8L's setup so money they wire us is applied to open bills automatically", "gold": ["PostCustomersCustomerCashBalance"], "tags": [], "args": {"customer": "cus_Cr8L"}}
+{"id": "t022", "split": "heldout", "text": "Show each wire deposit from client cus_Wd3Z and how it was applied", "gold": ["GetCustomersCustomerCashBalanceTransactions"], "tags": [], "args": {"customer": "cus_Wd3Z"}}
+{"id": "t023", "split": "dev", "text": "In the sandbox, simulate client cus_Sim4 wiring us 10,000 rupees", "gold": ["PostTestHelpersCustomersCustomerFundCashBalance"], "tags": [], "args": {"customer": "cus_Sim4", "amount": 1000000, "currency": "inr"}}
+{"id": "t024", "split": "dev", "text": "Take 1,499 rupees from a shopper for order #5512", "gold": ["PostPaymentIntents", "PostCharges"], "tags": ["ambiguous"], "args": {"amount": 149900, "currency": "inr"}}
+{"id": "t025", "split": "dev", "text": "bill the buyer's card 2,000 rupees for their cart", "gold": ["PostPaymentIntents", "PostCharges"], "tags": ["ambiguous"], "args": {"amount": 200000, "currency": "inr"}}
+{"id": "t026", "split": "dev", "text": "We held the money on the card at checkout; collect it now that the order shipped, pi_3PxyA1", "gold": ["PostPaymentIntentsIntentCapture"], "tags": [], "args": {"intent": "pi_3PxyA1"}}
+{"id": "t027", "split": "dev", "text": "The shopper abandoned the order; release the hold on pi_3QabB2 so the money isn't blocked", "gold": ["PostPaymentIntentsIntentCancel"], "tags": [], "args": {"intent": "pi_3QabB2"}}
+{"id": "t028", "split": "heldout", "text": "What's the status of pi_3RcdC3? did it go through?", "gold": ["GetPaymentIntentsIntent"], "tags": [], "args": {"intent": "pi_3RcdC3"}}
+{"id": "t029", "split": "dev", "text": "The hotel guest extended their stay; raise the amount held on pi_3HotD4 by 2,000 rupees", "gold": ["PostPaymentIntentsIntentIncrementAuthorization"], "tags": []}
+{"id": "t030", "split": "dev", "text": "The shopper has picked their card; finalise and submit pi_3KfgE5 for processing", "gold": ["PostPaymentIntentsIntentConfirm"], "tags": [], "args": {"intent": "pi_3KfgE5"}}
+{"id": "t031", "split": "heldout", "text": "Find every attempt to charge someone tagged with order_id 7781 in metadata", "gold": ["GetPaymentIntentsSearch", "GetPaymentIntents"], "tags": ["ambiguous"]}
+{"id": "t032", "split": "dev", "text": "The buyer saw two tiny deposits of 32 and 45 cents in their checking; submit those amounts to prove they own it", "gold": ["PostPaymentIntentsIntentVerifyMicrodeposits", "PostSetupIntentsIntentVerifyMicrodeposits"], "tags": ["ambiguous"]}
+{"id": "t033", "split": "heldout", "text": "Use the money the client already wired us to settle pi_3LmF6", "gold": ["PostPaymentIntentsIntentApplyCustomerBalance"], "tags": [], "args": {"intent": "pi_3LmF6"}}
+{"id": "t034", "split": "heldout", "text": "Change the amount on the not-yet-paid order pi_3AmtG7 to 1,799 rupees", "gold": ["PostPaymentIntentsIntent"], "tags": [], "args": {"intent": "pi_3AmtG7"}}
+{"id": "t035", "split": "heldout", "text": "Show checkout attempts that are still waiting for the shopper to act", "gold": ["GetPaymentIntents", "GetCharges"], "tags": ["ambiguous"]}
+{"id": "t036", "split": "dev", "text": "Turn raw card details from our PCI vault into a reusable Stripe object", "gold": ["PostPaymentMethods"], "tags": []}
+{"id": "t037", "split": "heldout", "text": "Pull the details of ch_3MnoH8, I need the last four digits used", "gold": ["GetChargesCharge"], "tags": [], "args": {"charge": "ch_3MnoH8"}}
+{"id": "t038", "split": "dev", "text": "List yesterday's card transactions", "gold": ["GetCharges", "GetPaymentIntents"], "tags": ["ambiguous"]}
+{"id": "t039", "split": "dev", "text": "show me card attempts that got declined today", "gold": ["GetCharges", "GetChargesSearch", "GetPaymentIntents"], "tags": ["ambiguous"]}
+{"id": "t040", "split": "dev", "text": "Find all card transactions over 50,000 rupees that failed last week", "gold": ["GetChargesSearch", "GetCharges"], "tags": ["ambiguous"]}
+{"id": "t041", "split": "dev", "text": "Add an internal note 'VIP' to the metadata of ch_3NoteJ9", "gold": ["PostChargesCharge"], "tags": [], "args": {"charge": "ch_3NoteJ9"}}
+{"id": "t042", "split": "dev", "text": "Collect the money we only held on ch_3CapK1 at booking time", "gold": ["PostChargesChargeCapture", "PostPaymentIntentsIntentCapture"], "tags": ["ambiguous"], "args": {"charge": "ch_3CapK1"}}
+{"id": "t043", "split": "dev", "text": "Give the money back to the shopper for ch_3AbL2, the item arrived broken", "gold": ["PostRefunds", "PostChargesChargeRefunds", "PostChargesChargeRefund"], "tags": ["ambiguous"]}
+{"id": "t044", "split": "dev", "text": "Return half of what we took on pi_3HalfM3 to the buyer", "gold": ["PostRefunds"], "tags": []}
+{"id": "t045", "split": "dev", "text": "customer says the shoes didn't fit, send them back their 2,300 rupees", "gold": ["PostRefunds", "PostChargesChargeRefunds", "PostChargesChargeRefund"], "tags": ["ambiguous"]}
+{"id": "t046", "split": "dev", "text": "reverse just the 99 rupee shipping fee on pi_3RvN4, keep the rest", "gold": ["PostRefunds"], "tags": []}
+{"id": "t047", "split": "dev", "text": "Has the money we sent back under re_3XyzP5 reached the buyer's bank yet?", "gold": ["GetRefundsRefund"], "tags": [], "args": {"refund": "re_3XyzP5"}}
+{"id": "t048", "split": "dev", "text": "Stop the pending reversal re_3PendQ6 before it is processed", "gold": ["PostRefundsRefundCancel"], "tags": [], "args": {"refund": "re_3PendQ6"}}
+{"id": "t049", "split": "heldout", "text": "Show all money-back transactions issued this month", "gold": ["GetRefunds", "GetChargesChargeRefunds"], "tags": ["ambiguous"]}
+{"id": "t050", "split": "heldout", "text": "Tag the money-back re_3TagR7 with our support ticket number in metadata", "gold": ["PostRefundsRefund"], "tags": [], "args": {"refund": "re_3TagR7"}}
+{"id": "t051", "split": "dev", "text": "Give back the 650 rupees to the shopper in person on device tmr_1RfS8 by tapping their card", "gold": ["PostTerminalReadersReaderRefundPayment"], "tags": [], "args": {"reader": "tmr_1RfS8"}}
+{"id": "t052", "split": "heldout", "text": "Which chargebacks are open against us right now?", "gold": ["GetDisputes"], "tags": []}
+{"id": "t053", "split": "heldout", "text": "how many chargebacks did we lose last quarter", "gold": ["GetDisputes"], "tags": []}
+{"id": "t054", "split": "dev", "text": "Upload our shipping proof and the delivery receipt as evidence for chargeback dp_1QtT9", "gold": ["PostDisputesDispute"], "tags": [], "args": {"dispute": "dp_1QtT9"}}
+{"id": "t055", "split": "heldout", "text": "submit our side of the story for dp_3SdU1, with the courier tracking number", "gold": ["PostDisputesDispute"], "tags": [], "args": {"dispute": "dp_3SdU1"}}
+{"id": "t056", "split": "dev", "text": "We won't fight chargeback dp_2WxV2; accept the loss", "gold": ["PostDisputesDisputeClose"], "tags": [], "args": {"dispute": "dp_2WxV2"}}
+{"id": "t057", "split": "dev", "text": "What reason did the bank give for chargeback dp_3EyW3?", "gold": ["GetDisputesDispute"], "tags": [], "args": {"dispute": "dp_3EyW3"}}
+{"id": "t058", "split": "dev", "text": "Did the cardholder's bank open a reversal claim on ch_3ChbX4?", "gold": ["GetChargesChargeDispute", "GetDisputes"], "tags": ["ambiguous"], "args": {"charge": "ch_3ChbX4"}}
+{"id": "t059", "split": "heldout", "text": "Have card networks flagged any of our sales as likely stolen-card use?", "gold": ["GetRadarEarlyFraudWarnings"], "tags": []}
+{"id": "t060", "split": "dev", "text": "How much money do we have available right now, and how much is still pending?", "gold": ["GetBalance"], "tags": []}
+{"id": "t061", "split": "dev", "text": "can we afford to send out 5 lakh today? how much is ready to withdraw", "gold": ["GetBalance"], "tags": []}
+{"id": "t062", "split": "dev", "text": "Export every movement of funds in our ledger for November, including fees", "gold": ["GetBalanceTransactions", "GetBalanceHistory"], "tags": ["ambiguous"]}
+{"id": "t063", "split": "dev", "text": "why is our available amount lower than sales? show fees and holds line by line", "gold": ["GetBalanceTransactions", "GetBalanceHistory"], "tags": ["ambiguous"]}
+{"id": "t064", "split": "dev", "text": "Break down the fee on ledger entry txn_1FeeY5", "gold": ["GetBalanceTransactionsId", "GetBalanceHistoryId"], "tags": ["ambiguous"], "args": {"id": "txn_1FeeY5"}}
+{"id": "t065", "split": "heldout", "text": "Change how often we get paid out to weekly, on Fridays", "gold": ["PostBalanceSettings", "PostAccountsAccount"], "tags": ["ambiguous"]}
+{"id": "t066", "split": "heldout", "text": "What is our current schedule for sending money to our bank, and do we keep a minimum reserve?", "gold": ["GetBalanceSettings"], "tags": []}
+{"id": "t067", "split": "dev", "text": "Send 50,000 rupees from our available funds to our bank right now", "gold": ["PostPayouts"], "tags": [], "args": {"amount": 5000000, "currency": "inr"}}
+{"id": "t068", "split": "dev", "text": "withdraw today's earnings to the company bank", "gold": ["PostPayouts"], "tags": []}
+{"id": "t069", "split": "dev", "text": "When did money last land in our bank from Stripe, and how much?", "gold": ["GetPayouts"], "tags": []}
+{"id": "t070", "split": "dev", "text": "Stop po_1AbcZ6 from going out, the bank details are wrong", "gold": ["PostPayoutsPayoutCancel"], "tags": [], "args": {"payout": "po_1AbcZ6"}}
+{"id": "t071", "split": "heldout", "text": "halt the bank withdrawal po_1HltA7 we just started", "gold": ["PostPayoutsPayoutCancel"], "tags": [], "args": {"payout": "po_1HltA7"}}
+{"id": "t072", "split": "heldout", "text": "po_1SentB8 already went out to the wrong bank; pull it back", "gold": ["PostPayoutsPayoutReverse"], "tags": [], "args": {"payout": "po_1SentB8"}}
+{"id": "t073", "split": "dev", "text": "Why did po_1FailC9 bounce?", "gold": ["GetPayoutsPayout"], "tags": [], "args": {"payout": "po_1FailC9"}}
+{"id": "t074", "split": "heldout", "text": "Add a memo 'Dec settlement' to po_1MemoD1", "gold": ["PostPayoutsPayout"], "tags": [], "args": {"payout": "po_1MemoD1"}}
+{"id": "t075", "split": "dev", "text": "Add 1,00,000 rupees from our bank into Stripe so we can cover upcoming withdrawals", "gold": ["PostTopups"], "tags": [], "args": {"amount": 10000000, "currency": "inr"}}
+{"id": "t076", "split": "dev", "text": "Stop the pending funding transfer tu_1CnE2 from our bank", "gold": ["PostTopupsTopupCancel"], "tags": [], "args": {"topup": "tu_1CnE2"}}
+{"id": "t077", "split": "dev", "text": "Show the times we added funds from our bank to cover a negative amount", "gold": ["GetTopups"], "tags": []}
+{"id": "t078", "split": "heldout", "text": "Sign client cus_9QrF up for the monthly Pro plan, price_ProM1", "gold": ["PostSubscriptions", "PostCustomersCustomerSubscriptions"], "tags": ["ambiguous"]}
+{"id": "t079", "split": "dev", "text": "start a 14-day trial of the Team tier for cus_TrG3", "gold": ["PostSubscriptions", "PostCustomersCustomerSubscriptions"], "tags": ["ambiguous"]}
+{"id": "t080", "split": "dev", "text": "End sub_1CanH4 immediately, the client churned", "gold": ["DeleteSubscriptionsSubscriptionExposedId", "DeleteCustomersCustomerSubscriptionsSubscriptionExposedId"], "tags": ["ambiguous"]}
+{"id": "t081", "split": "dev", "text": "they want to stop being billed monthly; end sub_1StJ5 at the end of the current period", "gold": ["PostSubscriptionsSubscriptionExposedId", "DeleteSubscriptionsSubscriptionExposedId"], "tags": ["ambiguous"]}
+{"id": "t082", "split": "dev", "text": "Put sub_1PzK6 on hold for two months while the client travels", "gold": ["PostSubscriptionsSubscriptionPause"], "tags": [], "args": {"subscription": "sub_1PzK6"}}
+{"id": "t083", "split": "dev", "text": "Restart billing for sub_1RsL7 which we had put on hold", "gold": ["PostSubscriptionsSubscriptionResume"], "tags": [], "args": {"subscription": "sub_1RsL7"}}
+{"id": "t084", "split": "heldout", "text": "Move sub_1UpM8 from the Basic tier to the Pro tier starting next cycle", "gold": ["PostSubscriptionsSubscriptionExposedId"], "tags": [], "args": {"subscription_exposed_id": "sub_1UpM8"}}
+{"id": "t085", "split": "dev", "text": "Which recurring plans are past due right now?", "gold": ["GetSubscriptionsSearch", "GetSubscriptions"], "tags": ["ambiguous"]}
+{"id": "t086", "split": "dev", "text": "Take the 20% promo off sub_1DcN9", "gold": ["DeleteSubscriptionsSubscriptionExposedIdDiscount"], "tags": [], "args": {"subscription_exposed_id": "sub_1DcN9"}}
+{"id": "t087", "split": "dev", "text": "Add the analytics add-on to sub_1AddP1 as an extra line on the same bill", "gold": ["PostSubscriptionItems"], "tags": [], "args": {"subscription": "sub_1AddP1"}}
+{"id": "t088", "split": "heldout", "text": "Bump the seat count to 12 on si_SeatQ2", "gold": ["PostSubscriptionItemsItem"], "tags": [], "args": {"item": "si_SeatQ2"}}
+{"id": "t089", "split": "heldout", "text": "Drop the analytics add-on si_1DrR3 from the client's plan", "gold": ["DeleteSubscriptionItemsItem"], "tags": [], "args": {"item": "si_1DrR3"}}
+{"id": "t090", "split": "heldout", "text": "Show the individual add-ons on sub_1LiS4", "gold": ["GetSubscriptionItems"], "tags": [], "args": {"subscription": "sub_1LiS4"}}
+{"id": "t091", "split": "heldout", "text": "Set up a plan change that switches the client to annual billing on 1 March", "gold": ["PostSubscriptionSchedules"], "tags": []}
+{"id": "t092", "split": "dev", "text": "Detach the timeline from sub_sched_1RelT5 so the plan just continues as it is", "gold": ["PostSubscriptionSchedulesScheduleRelease"], "tags": [], "args": {"schedule": "sub_sched_1RelT5"}}
+{"id": "t093", "split": "dev", "text": "Abort the planned change sub_sched_1AbU6 and stop billing altogether", "gold": ["PostSubscriptionSchedulesScheduleCancel"], "tags": [], "args": {"schedule": "sub_sched_1AbU6"}}
+{"id": "t094", "split": "dev", "text": "Which plan changes are set to kick in next month?", "gold": ["GetSubscriptionSchedules"], "tags": []}
+{"id": "t095", "split": "heldout", "text": "When does the current period end for sub_1PerV7?", "gold": ["GetSubscriptionsSubscriptionExposedId"], "tags": [], "args": {"subscription_exposed_id": "sub_1PerV7"}}
+{"id": "t096", "split": "dev", "text": "Draft a bill for client cus_InvW8 for the consulting work in November", "gold": ["PostInvoices"], "tags": []}
+{"id": "t097", "split": "dev", "text": "Lock in_1FinX9 so no more changes can be made and it gets a number", "gold": ["PostInvoicesInvoiceFinalize"], "tags": [], "args": {"invoice": "in_1FinX9"}}
+{"id": "t098", "split": "heldout", "text": "Email in_1SndY1 to the client so they can settle it by bank transfer", "gold": ["PostInvoicesInvoiceSend"], "tags": [], "args": {"invoice": "in_1SndY1"}}
+{"id": "t099", "split": "dev", "text": "Charge the client's saved card right now for in_1PyZ2 instead of waiting", "gold": ["PostInvoicesInvoicePay"], "tags": [], "args": {"invoice": "in_1PyZ2"}}
+{"id": "t100", "split": "dev", "text": "in_1VdA3 was issued by mistake; cancel it so nobody owes anything", "gold": ["PostInvoicesInvoiceVoid"], "tags": [], "args": {"invoice": "in_1VdA3"}}
+{"id": "t101", "split": "dev", "text": "kill finalised bill in_1KlB4, wrong amount, we'll issue a fresh one", "gold": ["PostInvoicesInvoiceVoid"], "tags": [], "args": {"invoice": "in_1KlB4"}}
+{"id": "t102", "split": "dev", "text": "Write off in_1BadC5 as bad debt, we're never getting that money", "gold": ["PostInvoicesInvoiceMarkUncollectible"], "tags": [], "args": {"invoice": "in_1BadC5"}}
+{"id": "t103", "split": "heldout", "text": "Throw away the draft bill in_1DrD6, it was never sent", "gold": ["DeleteInvoicesInvoice"], "tags": [], "args": {"invoice": "in_1DrD6"}}
+{"id": "t104", "split": "dev", "text": "How much is still owed on in_1OwE7?", "gold": ["GetInvoicesInvoice"], "tags": [], "args": {"invoice": "in_1OwE7"}}
+{"id": "t105", "split": "dev", "text": "Which bills are overdue?", "gold": ["GetInvoices", "GetInvoicesSearch"], "tags": ["ambiguous"]}
+{"id": "t106", "split": "dev", "text": "which bills went unpaid last month", "gold": ["GetInvoices", "GetInvoicesSearch"], "tags": ["ambiguous"]}
+{"id": "t107", "split": "heldout", "text": "Show what the client's next bill will look like if we upgrade them to Pro mid-cycle", "gold": ["PostInvoicesCreatePreview"], "tags": []}
+{"id": "t108", "split": "dev", "text": "Add a one-off 2,000 rupee setup fee to client cus_FeeF8's next bill", "gold": ["PostInvoiceitems"], "tags": []}
+{"id": "t109", "split": "dev", "text": "Append three new charges to draft bill in_1AlG9", "gold": ["PostInvoicesInvoiceAddLines"], "tags": []}
+{"id": "t110", "split": "heldout", "text": "List each charge that makes up in_1LsH1", "gold": ["GetInvoicesInvoiceLines"], "tags": [], "args": {"invoice": "in_1LsH1"}}
+{"id": "t111", "split": "heldout", "text": "Link the bank transfer we already received, pi_3WireJ2, to bill in_1AtK3", "gold": ["PostInvoicesInvoiceAttachPayment"], "tags": [], "args": {"invoice": "in_1AtK3"}}
+{"id": "t112", "split": "dev", "text": "Show how bill in_1SplL4 was settled across multiple partial transfers", "gold": ["GetInvoicePayments"], "tags": []}
+{"id": "t113", "split": "heldout", "text": "Change the due date on draft bill in_1DueM5 to 30 days out", "gold": ["PostInvoicesInvoice"], "tags": [], "args": {"invoice": "in_1DueM5"}}
+{"id": "t114", "split": "dev", "text": "Fix the quantity on row il_1RowN6 of bill in_1QtyP7", "gold": ["PostInvoicesInvoiceLinesLineItemId"], "tags": [], "args": {"invoice": "in_1QtyP7", "line_item_id": "il_1RowN6"}}
+{"id": "t115", "split": "dev", "text": "Show pending one-off fees that haven't been put on a bill yet", "gold": ["GetInvoiceitems"], "tags": []}
+{"id": "t116", "split": "dev", "text": "Remove the pending one-off fee ii_1RmQ8 before the next bill goes out", "gold": ["DeleteInvoiceitemsInvoiceitem"], "tags": [], "args": {"invoiceitem": "ii_1RmQ8"}}
+{"id": "t117", "split": "heldout", "text": "Which branded bill layouts have we designed?", "gold": ["GetInvoiceRenderingTemplates"], "tags": []}
+{"id": "t118", "split": "dev", "text": "Retire branded bill layout inrtmpl_1OldR9", "gold": ["PostInvoiceRenderingTemplatesTemplateArchive"], "tags": [], "args": {"template": "inrtmpl_1OldR9"}}
+{"id": "t119", "split": "dev", "text": "Reduce the amount owed on in_1CnS1 by 500 rupees because of a late delivery", "gold": ["PostCreditNotes"], "tags": [], "args": {"invoice": "in_1CnS1"}}
+{"id": "t120", "split": "heldout", "text": "Undo the bill adjustment cn_1VdT2 we issued by mistake", "gold": ["PostCreditNotesIdVoid"], "tags": [], "args": {"id": "cn_1VdT2"}}
+{"id": "t121", "split": "dev", "text": "Before issuing it, show me what a 300 rupee reduction on in_1PvU3 would look like", "gold": ["GetCreditNotesPreview"], "tags": []}
+{"id": "t122", "split": "dev", "text": "List the adjustments we've issued against bills this quarter", "gold": ["GetCreditNotes"], "tags": []}
+{"id": "t123", "split": "dev", "text": "Add 'Gold Membership' to our catalogue", "gold": ["PostProducts"], "tags": [], "args": {"name": "Gold Membership"}}
+{"id": "t124", "split": "dev", "text": "we're launching a new thing called Team Workspace, put it in the catalogue", "gold": ["PostProducts"], "tags": [], "args": {"name": "Team Workspace"}}
+{"id": "t125", "split": "dev", "text": "Set a 999 rupees per month rate for prod_GoldV4", "gold": ["PostPrices"], "tags": [], "args": {"currency": "inr"}}
+{"id": "t126", "split": "dev", "text": "add a 4,999 rupees per year option for prod_YrW5", "gold": ["PostPrices"], "tags": [], "args": {"currency": "inr"}}
+{"id": "t127", "split": "dev", "text": "Retire the old annual rate price_OldX6 so new shoppers can't pick it", "gold": ["PostPricesPrice"], "tags": [], "args": {"price": "price_OldX6"}}
+{"id": "t128", "split": "heldout", "text": "What is the billing interval on price_1IntY7?", "gold": ["GetPricesPrice"], "tags": [], "args": {"price": "price_1IntY7"}}
+{"id": "t129", "split": "heldout", "text": "List all the rates we charge for the Gold tier", "gold": ["GetPrices", "GetPricesSearch"], "tags": ["ambiguous"]}
+{"id": "t130", "split": "dev", "text": "Create a yearly 9,999 rupee recurring rate", "gold": ["PostPrices", "PostPlans"], "tags": ["ambiguous"], "args": {"currency": "inr"}}
+{"id": "t131", "split": "dev", "text": "Rename prod_RenZ8 to 'Gold Plus' and update its picture", "gold": ["PostProductsId"], "tags": [], "args": {"id": "prod_RenZ8"}}
+{"id": "t132", "split": "dev", "text": "Remove prod_DelA9 from our catalogue entirely", "gold": ["DeleteProductsId"], "tags": [], "args": {"id": "prod_DelA9"}}
+{"id": "t133", "split": "dev", "text": "Show the catalogue entry prod_ShB1 with its images and description", "gold": ["GetProductsId"], "tags": [], "args": {"id": "prod_ShB1"}}
+{"id": "t134", "split": "heldout", "text": "List everything we sell", "gold": ["GetProducts", "GetProductsSearch"], "tags": ["ambiguous"]}
+{"id": "t135", "split": "dev", "text": "Find the catalogue entries whose name contains 'yoga'", "gold": ["GetProductsSearch", "GetProducts"], "tags": ["ambiguous"]}
+{"id": "t136", "split": "dev", "text": "Create a 20% off deal that lasts three months", "gold": ["PostCoupons"], "tags": []}
+{"id": "t137", "split": "heldout", "text": "Set up a flat 200 rupees off deal for first orders", "gold": ["PostCoupons"], "tags": []}
+{"id": "t138", "split": "heldout", "text": "Get rid of the BLACKFRIDAY deal, it shouldn't be usable anymore", "gold": ["DeleteCouponsCoupon"], "tags": [], "args": {"coupon": "BLACKFRIDAY"}}
+{"id": "t139", "split": "dev", "text": "How many times has the WELCOME10 deal been redeemed?", "gold": ["GetCouponsCoupon"], "tags": [], "args": {"coupon": "WELCOME10"}}
+{"id": "t140", "split": "dev", "text": "Make a shareable voucher string DIWALI20 that customers type at checkout to get our existing 20% off deal", "gold": ["PostPromotionCodes"], "tags": []}
+{"id": "t141", "split": "dev", "text": "Deactivate voucher promo_1OldC2", "gold": ["PostPromotionCodesPromotionCode"], "tags": [], "args": {"promotion_code": "promo_1OldC2"}}
+{"id": "t142", "split": "heldout", "text": "Which discount vouchers are live right now?", "gold": ["GetPromotionCodes", "GetCoupons"], "tags": ["ambiguous"]}
+{"id": "t143", "split": "heldout", "text": "Add a 99 rupee express delivery option that customers can pick at checkout", "gold": ["PostShippingRates"], "tags": [], "args": {"display_name": "Express"}}
+{"id": "t144", "split": "dev", "text": "Deactivate the 99 rupee express delivery option shr_1ExD3", "gold": ["PostShippingRatesShippingRateToken"], "tags": [], "args": {"shipping_rate_token": "shr_1ExD3"}}
+{"id": "t145", "split": "heldout", "text": "Let new subscribers use it free for 14 days before the 499 rupees monthly rate kicks in", "gold": ["PostProductCatalogTrialOffers"], "tags": []}
+{"id": "t146", "split": "dev", "text": "Define a new capability 'advanced_reports' that paying tiers can unlock", "gold": ["PostEntitlementsFeatures"], "tags": [], "args": {"lookup_key": "advanced_reports", "name": "advanced_reports"}}
+{"id": "t147", "split": "dev", "text": "Which unlocked perks does client cus_EntE4 have access to right now?", "gold": ["GetEntitlementsActiveEntitlements"], "tags": []}
+{"id": "t148", "split": "heldout", "text": "Grant the 'advanced reports' perk to everyone on prod_ProF5", "gold": ["PostProductsProductFeatures"], "tags": []}
+{"id": "t149", "split": "dev", "text": "Give me a hosted page URL where the shopper can enter card details and buy two T-shirts", "gold": ["PostCheckoutSessions"], "tags": []}
+{"id": "t150", "split": "dev", "text": "I need a one-time URL to collect 3,500 rupees for a workshop seat", "gold": ["PostCheckoutSessions"], "tags": []}
+{"id": "t151", "split": "heldout", "text": "Kill the hosted order page cs_test_a1G6 so it can't be used anymore", "gold": ["PostCheckoutSessionsSessionExpire"], "tags": [], "args": {"session": "cs_test_a1G6"}}
+{"id": "t152", "split": "heldout", "text": "What did the buyer put in their cart on cs_test_b2H7?", "gold": ["GetCheckoutSessionsSessionLineItems"], "tags": [], "args": {"session": "cs_test_b2H7"}}
+{"id": "t153", "split": "dev", "text": "Did the shopper finish the hosted order page cs_test_c3J8?", "gold": ["GetCheckoutSessionsSession"], "tags": [], "args": {"session": "cs_test_c3J8"}}
+{"id": "t154", "split": "dev", "text": "Show all hosted order pages created today and whether they were completed", "gold": ["GetCheckoutSessions"], "tags": []}
+{"id": "t155", "split": "dev", "text": "Make a shareable URL I can post on Instagram so people can buy our 499 rupee tote bag", "gold": ["PostPaymentLinks"], "tags": []}
+{"id": "t156", "split": "dev", "text": "a reusable buy button URL for our ebook that never expires", "gold": ["PostPaymentLinks"], "tags": []}
+{"id": "t157", "split": "dev", "text": "Turn off the shareable buy URL plink_1OffK9, we're out of stock", "gold": ["PostPaymentLinksPaymentLink"], "tags": [], "args": {"payment_link": "plink_1OffK9"}}
+{"id": "t158", "split": "heldout", "text": "List all the shareable buy URLs we've made", "gold": ["GetPaymentLinks"], "tags": []}
+{"id": "t159", "split": "dev", "text": "What's being sold through buy URL plink_1LiL1?", "gold": ["GetPaymentLinksPaymentLinkLineItems"], "tags": [], "args": {"payment_link": "plink_1LiL1"}}
+{"id": "t160", "split": "heldout", "text": "Send the client to a self-serve page where they can update their card and download past receipts", "gold": ["PostBillingPortalSessions"], "tags": []}
+{"id": "t161", "split": "dev", "text": "let the user manage their own plan from a Stripe-hosted page", "gold": ["PostBillingPortalSessions"], "tags": []}
+{"id": "t162", "split": "dev", "text": "Let clients switch plans themselves from the self-serve page, but not cancel", "gold": ["PostBillingPortalConfigurations", "PostBillingPortalConfigurationsConfiguration"], "tags": ["ambiguous"]}
+{"id": "t163", "split": "dev", "text": "Save a shopper's card now so we can bill it later without them present", "gold": ["PostSetupIntents"], "tags": []}
+{"id": "t164", "split": "heldout", "text": "collect bank details for future direct debits without charging anything now", "gold": ["PostSetupIntents"], "tags": []}
+{"id": "t165", "split": "dev", "text": "The shopper closed the save-card form; abandon seti_1AbM2", "gold": ["PostSetupIntentsIntentCancel"], "tags": [], "args": {"intent": "seti_1AbM2"}}
+{"id": "t166", "split": "dev", "text": "The shopper filled the save-card form for seti_1CfN3; submit it now", "gold": ["PostSetupIntentsIntentConfirm"], "tags": [], "args": {"intent": "seti_1CfN3"}}
+{"id": "t167", "split": "heldout", "text": "Did the card save for seti_1StP4 succeed?", "gold": ["GetSetupIntentsIntent"], "tags": [], "args": {"intent": "seti_1StP4"}}
+{"id": "t168", "split": "dev", "text": "Show every try at saving the card for seti_1TrQ5, including failures", "gold": ["GetSetupAttempts"], "tags": [], "args": {"setup_intent": "seti_1TrQ5"}}
+{"id": "t169", "split": "dev", "text": "Link card pm_1AttR6 to client cus_AtS7 so it can be reused", "gold": ["PostPaymentMethodsPaymentMethodAttach"], "tags": [], "args": {"payment_method": "pm_1AttR6"}}
+{"id": "t170", "split": "dev", "text": "Remove the saved card pm_1DetT8 from whoever it belongs to", "gold": ["PostPaymentMethodsPaymentMethodDetach"], "tags": [], "args": {"payment_method": "pm_1DetT8"}}
+{"id": "t171", "split": "heldout", "text": "When does card pm_1ExpU9 expire?", "gold": ["GetPaymentMethodsPaymentMethod"], "tags": [], "args": {"payment_method": "pm_1ExpU9"}}
+{"id": "t172", "split": "dev", "text": "Register shop.example.com so the phone-wallet buttons show up at checkout on that site", "gold": ["PostPaymentMethodDomains", "PostApplePayDomains"], "tags": ["ambiguous"], "args": {"domain_name": "shop.example.com"}}
+{"id": "t173", "split": "heldout", "text": "Turn on UPI and turn off Klarna for our checkout", "gold": ["PostPaymentMethodConfigurations", "PostPaymentMethodConfigurationsConfiguration"], "tags": ["ambiguous"]}
+{"id": "t174", "split": "dev", "text": "Our mobile app needs a temporary secret to access a shopper's saved cards directly", "gold": ["PostEphemeralKeys"], "tags": []}
+{"id": "t175", "split": "dev", "text": "Turn a raw bank account number into a single-use reference so our server never stores it", "gold": ["PostTokens"], "tags": []}
+{"id": "t176", "split": "heldout", "text": "Send a stored card's details securely to our travel partner's booking API", "gold": ["PostForwardingRequests"], "tags": []}
+{"id": "t177", "split": "heldout", "text": "Show the direct-debit authorisation document a buyer agreed to", "gold": ["GetMandatesMandate"], "tags": []}
+{"id": "t178", "split": "dev", "text": "Onboard a new seller onto our marketplace as an Express user", "gold": ["PostAccounts"], "tags": []}
+{"id": "t179", "split": "dev", "text": "create a Custom connected merchant for a restaurant joining our platform", "gold": ["PostAccounts"], "tags": []}
+{"id": "t180", "split": "heldout", "text": "Generate the onboarding URL for seller acct_1OnbV1 to finish KYC", "gold": ["PostAccountLinks"], "tags": [], "args": {"account": "acct_1OnbV1", "type": "account_onboarding"}}
+{"id": "t181", "split": "dev", "text": "seller acct_1ReW2 left KYC halfway, send them a fresh URL to resume", "gold": ["PostAccountLinks"], "tags": [], "args": {"account": "acct_1ReW2", "type": "account_onboarding"}}
+{"id": "t182", "split": "heldout", "text": "Give seller acct_1LgX3 a one-click URL into their Express dashboard", "gold": ["PostAccountsAccountLoginLinks"], "tags": [], "args": {"account": "acct_1LgX3"}}
+{"id": "t183", "split": "heldout", "text": "Is seller acct_1KsY4 allowed to receive money yet, or is verification incomplete?", "gold": ["GetAccountsAccount"], "tags": [], "args": {"account": "acct_1KsY4"}}
+{"id": "t184", "split": "dev", "text": "Close and remove seller acct_1RmZ5 from our platform", "gold": ["DeleteAccountsAccount"], "tags": [], "args": {"account": "acct_1RmZ5"}}
+{"id": "t185", "split": "heldout", "text": "Block seller acct_1FrA6, we found fraud", "gold": ["PostAccountsAccountReject"], "tags": [], "args": {"account": "acct_1FrA6", "reason": "fraud"}}
+{"id": "t186", "split": "dev", "text": "We blocked seller acct_1UnB7 by mistake; restore them", "gold": ["PostAccountsAccountUnreject"], "tags": [], "args": {"account": "acct_1UnB7"}}
+{"id": "t187", "split": "dev", "text": "List every seller on our marketplace", "gold": ["GetAccounts"], "tags": []}
+{"id": "t188", "split": "dev", "text": "Add a new destination where seller acct_1BkC8's earnings should be deposited, IFSC HDFC0001234", "gold": ["PostAccountsAccountExternalAccounts", "PostAccountsAccountBankAccounts"], "tags": ["ambiguous"]}
+{"id": "t189", "split": "dev", "text": "Remove the old deposit destination ba_1OldD9 from seller acct_1OlE1", "gold": ["DeleteAccountsAccountExternalAccountsId", "DeleteAccountsAccountBankAccountsId"], "tags": ["ambiguous"], "args": {"account": "acct_1OlE1", "id": "ba_1OldD9"}}
+{"id": "t190", "split": "heldout", "text": "Who are the directors and owners we have on file for seller acct_1OwF2?", "gold": ["GetAccountsAccountPersons", "GetAccountsAccountPeople"], "tags": ["ambiguous"], "args": {"account": "acct_1OwF2"}}
+{"id": "t191", "split": "dev", "text": "Add the company's CFO as a representative for seller acct_1CfG3", "gold": ["PostAccountsAccountPersons", "PostAccountsAccountPeople"], "tags": ["ambiguous"], "args": {"account": "acct_1CfG3"}}
+{"id": "t192", "split": "dev", "text": "Which payment methods is seller acct_1CpH4 enabled for?", "gold": ["GetAccountsAccountCapabilities"], "tags": [], "args": {"account": "acct_1CpH4"}}
+{"id": "t193", "split": "heldout", "text": "Request card acceptance for seller acct_1CapJ5", "gold": ["PostAccountsAccountCapabilitiesCapability"], "tags": [], "args": {"account": "acct_1CapJ5", "capability": "card_payments"}}
+{"id": "t194", "split": "heldout", "text": "Embed the onboarding widget for seller acct_1EmK6 directly inside our app", "gold": ["PostAccountSessions"], "tags": []}
+{"id": "t195", "split": "heldout", "text": "Show our own platform's business profile and settings", "gold": ["GetAccount"], "tags": []}
+{"id": "t196", "split": "heldout", "text": "Update seller acct_1UpL7's support phone number", "gold": ["PostAccountsAccount"], "tags": [], "args": {"account": "acct_1UpL7"}}
+{"id": "t197", "split": "dev", "text": "Move 8,000 rupees of the order proceeds to seller acct_1TrM8", "gold": ["PostTransfers"], "tags": [], "args": {"currency": "inr", "destination": "acct_1TrM8"}}
+{"id": "t198", "split": "dev", "text": "split the 1,000 rupee order: send 850 to the restaurant acct_1RsN9", "gold": ["PostTransfers"], "tags": [], "args": {"currency": "inr", "destination": "acct_1RsN9"}}
+{"id": "t199", "split": "dev", "text": "Claw back the 8,000 rupees we sent with tr_1ClP1, the order was returned", "gold": ["PostTransfersIdReversals"], "tags": [], "args": {"id": "tr_1ClP1"}}
+{"id": "t200", "split": "dev", "text": "Show all money we've moved to sellers this week", "gold": ["GetTransfers"], "tags": []}
+{"id": "t201", "split": "dev", "text": "Which order did tr_1WhQ2 pay the seller for?", "gold": ["GetTransfersTransfer"], "tags": [], "args": {"transfer": "tr_1WhQ2"}}
+{"id": "t202", "split": "heldout", "text": "Show all claw-backs on tr_1RvR3", "gold": ["GetTransfersIdReversals"], "tags": [], "args": {"id": "tr_1RvR3"}}
+{"id": "t203", "split": "dev", "text": "Return our platform commission fee_1CmS4 to the seller", "gold": ["PostApplicationFeesIdRefunds", "PostApplicationFeesIdRefund"], "tags": ["ambiguous"], "args": {"id": "fee_1CmS4"}}
+{"id": "t204", "split": "heldout", "text": "How much commission has our marketplace earned this month?", "gold": ["GetApplicationFees"], "tags": []}
+{"id": "t205", "split": "heldout", "text": "Notify https://api.example.com/hooks whenever a charge succeeds", "gold": ["PostWebhookEndpoints"], "tags": [], "args": {"url": "https://api.example.com/hooks", "enabled_events": ["charge.succeeded"]}}
+{"id": "t206", "split": "heldout", "text": "Also send chargeback notifications to we_1AddT5", "gold": ["PostWebhookEndpointsWebhookEndpoint"], "tags": [], "args": {"webhook_endpoint": "we_1AddT5"}}
+{"id": "t207", "split": "dev", "text": "Stop sending event notifications to we_1OldU6", "gold": ["DeleteWebhookEndpointsWebhookEndpoint"], "tags": [], "args": {"webhook_endpoint": "we_1OldU6"}}
+{"id": "t208", "split": "dev", "text": "Which URLs are we sending event notifications to?", "gold": ["GetWebhookEndpoints"], "tags": []}
+{"id": "t209", "split": "heldout", "text": "What changed on our Stripe side in the last hour? every notification", "gold": ["GetEvents"], "tags": []}
+{"id": "t210", "split": "dev", "text": "pull the log of everything that happened to sub_1LogV7 today", "gold": ["GetEvents"], "tags": []}
+{"id": "t211", "split": "dev", "text": "Show me the full payload of notification evt_1AbW8", "gold": ["GetEventsId"], "tags": [], "args": {"id": "evt_1AbW8"}}
+{"id": "t212", "split": "heldout", "text": "Upload this PDF of the delivery receipt so I can use it later as chargeback evidence", "gold": ["PostFiles"], "tags": []}
+{"id": "t213", "split": "dev", "text": "Make a public download URL for the uploaded document file_1DlX9", "gold": ["PostFileLinks"], "tags": [], "args": {"file": "file_1DlX9"}}
+{"id": "t214", "split": "heldout", "text": "List the documents we've uploaded as chargeback evidence", "gold": ["GetFiles"], "tags": []}
+{"id": "t215", "split": "dev", "text": "Add the email scammer@example.com to our blocklist rsl_1BlY1", "gold": ["PostRadarValueListItems"], "tags": [], "args": {"value": "scammer@example.com", "value_list": "rsl_1BlY1"}}
+{"id": "t216", "split": "dev", "text": "Create a new blocklist of suspicious email domains", "gold": ["PostRadarValueLists"], "tags": []}
+{"id": "t217", "split": "heldout", "text": "Unblock the email that is entry rsli_1UbZ2 on our blocklist", "gold": ["DeleteRadarValueListItemsItem"], "tags": [], "args": {"item": "rsli_1UbZ2"}}
+{"id": "t218", "split": "dev", "text": "Show all our blocklists and allowlists", "gold": ["GetRadarValueLists"], "tags": []}
+{"id": "t219", "split": "dev", "text": "The held order prv_1OkA3 looks legit; let it through", "gold": ["PostReviewsReviewApprove"], "tags": [], "args": {"review": "prv_1OkA3"}}
+{"id": "t220", "split": "dev", "text": "Which flagged orders are waiting for someone on our team to look at?", "gold": ["GetReviews"], "tags": []}
+{"id": "t221", "split": "dev", "text": "Why was order prv_1WhyB4 held for a manual check?", "gold": ["GetReviewsReview"], "tags": [], "args": {"review": "prv_1WhyB4"}}
+{"id": "t222", "split": "heldout", "text": "Work out how much GST to add to a 1,200 rupee order shipping to Bengaluru", "gold": ["PostTaxCalculations"], "tags": []}
+{"id": "t223", "split": "heldout", "text": "before checkout, figure out the sales levy on a $80 order going to Austin, Texas", "gold": ["PostTaxCalculations"], "tags": []}
+{"id": "t224", "split": "heldout", "text": "We've registered for VAT in Germany from January; start collecting there", "gold": ["PostTaxRegistrations"], "tags": []}
+{"id": "t225", "split": "dev", "text": "In which countries are we set up to collect sales levies?", "gold": ["GetTaxRegistrations"], "tags": []}
+{"id": "t226", "split": "dev", "text": "Add an 18% GST levy, not included in the listed amount", "gold": ["PostTaxRates"], "tags": [], "args": {"display_name": "GST", "inclusive": false, "percentage": 18}}
+{"id": "t227", "split": "dev", "text": "Deactivate the old 12% levy txr_1OldC5", "gold": ["PostTaxRatesTaxRate"], "tags": [], "args": {"tax_rate": "txr_1OldC5"}}
+{"id": "t228", "split": "heldout", "text": "Which product categories can I assign for sales-levy purposes, e.g. digital goods?", "gold": ["GetTaxCodes"], "tags": []}
+{"id": "t229", "split": "dev", "text": "The order was returned; undo the levy record we filed for it", "gold": ["PostTaxTransactionsCreateReversal"], "tags": []}
+{"id": "t230", "split": "dev", "text": "The order was paid; commit calc taxcalc_1CmD6 as a filed levy record with reference order-881", "gold": ["PostTaxTransactionsCreateFromCalculation"], "tags": [], "args": {"calculation": "taxcalc_1CmD6", "reference": "order-881"}}
+{"id": "t231", "split": "dev", "text": "What head-office address and default behaviour have we configured for levy collection?", "gold": ["GetTaxSettings"], "tags": []}
+{"id": "t232", "split": "dev", "text": "Set our head office address in Mumbai as the origin for levy calculations", "gold": ["PostTaxSettings"], "tags": []}
+{"id": "t233", "split": "dev", "text": "Store our own platform's GSTIN 29AAAAA0000A1Z5", "gold": ["PostTaxIds"], "tags": [], "args": {"type": "in_gst", "value": "29AAAAA0000A1Z5"}}
+{"id": "t234", "split": "heldout", "text": "Give our employee ich_1EmE7 a virtual spending instrument in INR for travel expenses", "gold": ["PostIssuingCards"], "tags": []}
+{"id": "t235", "split": "heldout", "text": "physical company plastic for the sales team lead, shipped to the office", "gold": ["PostIssuingCards"], "tags": []}
+{"id": "t236", "split": "dev", "text": "Freeze employee spending instrument ic_1FzF8, they reported it lost", "gold": ["PostIssuingCardsCard"], "tags": [], "args": {"card": "ic_1FzF8"}}
+{"id": "t237", "split": "heldout", "text": "Register Anita Desai as a new employee allowed to spend company money, address in Bengaluru", "gold": ["PostIssuingCardholders"], "tags": []}
+{"id": "t238", "split": "dev", "text": "Update the phone number for staff spender ich_1PhG9", "gold": ["PostIssuingCardholdersCardholder"], "tags": [], "args": {"cardholder": "ich_1PhG9"}}
+{"id": "t239", "split": "dev", "text": "Allow the pending purchase iauth_1OkH1 made with our company spend instrument", "gold": ["PostIssuingAuthorizationsAuthorizationApprove"], "tags": [], "args": {"authorization": "iauth_1OkH1"}}
+{"id": "t240", "split": "heldout", "text": "Reject the pending company-spend purchase iauth_1NoJ2 at the casino", "gold": ["PostIssuingAuthorizationsAuthorizationDecline"], "tags": [], "args": {"authorization": "iauth_1NoJ2"}}
+{"id": "t241", "split": "dev", "text": "Show purchases on company spend instruments that are waiting for a yes or no", "gold": ["GetIssuingAuthorizations"], "tags": []}
+{"id": "t242", "split": "dev", "text": "List everything our employees spent with company plastic last month", "gold": ["GetIssuingTransactions"], "tags": []}
+{"id": "t243", "split": "dev", "text": "List all company spending instruments we've handed out to staff", "gold": ["GetIssuingCards"], "tags": []}
+{"id": "t244", "split": "dev", "text": "Our employee was charged twice by a vendor on company plastic; raise a complaint with the network", "gold": ["PostIssuingDisputes"], "tags": []}
+{"id": "t245", "split": "dev", "text": "Send complaint idp_1SbK3 to the network now that evidence is attached", "gold": ["PostIssuingDisputesDisputeSubmit"], "tags": [], "args": {"dispute": "idp_1SbK3"}}
+{"id": "t246", "split": "heldout", "text": "Pair the new countertop device with code simulated-wpe at our Indiranagar store", "gold": ["PostTerminalReaders"], "tags": [], "args": {"registration_code": "simulated-wpe"}}
+{"id": "t247", "split": "dev", "text": "we unboxed a new card machine for the cafe; hook it up to our Stripe", "gold": ["PostTerminalReaders"], "tags": []}
+{"id": "t248", "split": "dev", "text": "Add our new Koramangala store as a physical place where in-person devices live", "gold": ["PostTerminalLocations"], "tags": []}
+{"id": "t249", "split": "dev", "text": "Update the address of in-store site tml_1AdL4", "gold": ["PostTerminalLocationsLocation"], "tags": [], "args": {"location": "tml_1AdL4"}}
+{"id": "t250", "split": "heldout", "text": "Our POS app needs a short-lived credential to talk to the in-store card device SDK", "gold": ["PostTerminalConnectionTokens"], "tags": []}
+{"id": "t251", "split": "dev", "text": "Push the 650 rupee sale pi_3PosM5 to the countertop device tmr_1CtN6 so the shopper can tap their card", "gold": ["PostTerminalReadersReaderProcessPaymentIntent", "PostTerminalReadersReaderCollectPaymentMethod"], "tags": ["ambiguous"], "args": {"reader": "tmr_1CtN6", "payment_intent": "pi_3PosM5"}}
+{"id": "t252", "split": "heldout", "text": "Clear whatever is currently showing on device tmr_1ClP7, the shopper walked away", "gold": ["PostTerminalReadersReaderCancelAction"], "tags": [], "args": {"reader": "tmr_1ClP7"}}
+{"id": "t253", "split": "dev", "text": "Show the cart total and items on the screen of device tmr_1ScQ8 before they tap", "gold": ["PostTerminalReadersReaderSetReaderDisplay"], "tags": [], "args": {"reader": "tmr_1ScQ8", "type": "cart"}}
+{"id": "t254", "split": "heldout", "text": "Which in-store devices are online at the moment?", "gold": ["GetTerminalReaders"], "tags": []}
+{"id": "t255", "split": "dev", "text": "Unregister device tmr_1RmR9, it was stolen", "gold": ["DeleteTerminalReadersReader"], "tags": [], "args": {"reader": "tmr_1RmR9"}}
+{"id": "t256", "split": "heldout", "text": "Ask the shopper to sign and enter their email on device tmr_1InS1", "gold": ["PostTerminalReadersReaderCollectInputs"], "tags": []}
+{"id": "t257", "split": "dev", "text": "Set the tipping options 10/15/20% for all our in-store devices", "gold": ["PostTerminalConfigurations", "PostTerminalConfigurationsConfiguration"], "tags": ["ambiguous"]}
+{"id": "t258", "split": "dev", "text": "Ask a new seller to upload their PAN card and a selfie so we can confirm who they are", "gold": ["PostIdentityVerificationSessions"], "tags": []}
+{"id": "t259", "split": "dev", "text": "KYC: check this user's passport against a live selfie", "gold": ["PostIdentityVerificationSessions"], "tags": []}
+{"id": "t260", "split": "dev", "text": "Delete the ID document images and selfie collected in vs_1DelT2 for privacy", "gold": ["PostIdentityVerificationSessionsSessionRedact"], "tags": [], "args": {"session": "vs_1DelT2"}}
+{"id": "t261", "split": "dev", "text": "Abort the ID check vs_1AbU3, the seller withdrew", "gold": ["PostIdentityVerificationSessionsSessionCancel"], "tags": [], "args": {"session": "vs_1AbU3"}}
+{"id": "t262", "split": "heldout", "text": "Did the document check vr_1ChkV4 pass?", "gold": ["GetIdentityVerificationReportsReport"], "tags": [], "args": {"report": "vr_1ChkV4"}}
+{"id": "t263", "split": "dev", "text": "List all ID checks still waiting for the user to submit documents", "gold": ["GetIdentityVerificationSessions"], "tags": []}
+{"id": "t264", "split": "heldout", "text": "Record that client cus_ApiW5 made 120 API calls just now, for usage pricing", "gold": ["PostBillingMeterEvents"], "tags": []}
+{"id": "t265", "split": "dev", "text": "Define a new usage measure that sums up tokens processed per client", "gold": ["PostBillingMeters"], "tags": []}
+{"id": "t266", "split": "dev", "text": "Which usage measures have we defined?", "gold": ["GetBillingMeters"], "tags": []}
+{"id": "t267", "split": "dev", "text": "Stop accepting usage records for measure mtr_1OffX6", "gold": ["PostBillingMetersIdDeactivate"], "tags": [], "args": {"id": "mtr_1OffX6"}}
+{"id": "t268", "split": "heldout", "text": "How many API calls did client cus_UsY7 rack up on measure mtr_1SumZ8 last week?", "gold": ["GetBillingMetersIdEventSummaries"], "tags": []}
+{"id": "t269", "split": "dev", "text": "We double-counted yesterday's usage record for cus_DblA9; cancel it", "gold": ["PostBillingMeterEventAdjustments"], "tags": []}
+{"id": "t270", "split": "heldout", "text": "Warn me when a client's usage goes over 10,000 calls in a period", "gold": ["PostBillingAlerts"], "tags": []}
+{"id": "t271", "split": "heldout", "text": "Give client cus_PrB1 5,000 rupees of prepaid usage that expires in 90 days", "gold": ["PostBillingCreditGrants"], "tags": []}
+{"id": "t272", "split": "dev", "text": "How much prepaid usage does client cus_CbC2 have left?", "gold": ["GetBillingCreditBalanceSummary"], "tags": []}
+{"id": "t273", "split": "dev", "text": "Revoke the prepaid allowance credgr_1VdD3 we gave by mistake", "gold": ["PostBillingCreditGrantsIdVoid"], "tags": [], "args": {"id": "credgr_1VdD3"}}
+{"id": "t274", "split": "dev", "text": "Pay a vendor $400 from our stored-funds wallet fa_1AbE4 to their bank", "gold": ["PostTreasuryOutboundPayments"], "tags": []}
+{"id": "t275", "split": "heldout", "text": "Open a new US-dollar holding wallet for our platform's working capital", "gold": ["PostTreasuryFinancialAccounts"], "tags": [], "args": {"supported_currencies": ["usd"]}}
+{"id": "t276", "split": "dev", "text": "Pull $2,000 from our linked bank into wallet fa_1InF5", "gold": ["PostTreasuryInboundTransfers"], "tags": []}
+{"id": "t277", "split": "heldout", "text": "Move $1,000 from wallet fa_1OutG6 to our own company bank", "gold": ["PostTreasuryOutboundTransfers"], "tags": []}
+{"id": "t278", "split": "dev", "text": "Show incoming wires and ACH deposits that hit wallet fa_1RcH7", "gold": ["GetTreasuryReceivedCredits"], "tags": [], "args": {"financial_account": "fa_1RcH7"}}
+{"id": "t279", "split": "dev", "text": "Shut down wallet fa_1ClJ8 permanently", "gold": ["PostTreasuryFinancialAccountsFinancialAccountClose"], "tags": [], "args": {"financial_account": "fa_1ClJ8"}}
+{"id": "t280", "split": "dev", "text": "Stop the vendor disbursement obp_1CnK9 before it's sent", "gold": ["PostTreasuryOutboundPaymentsIdCancel"], "tags": [], "args": {"id": "obp_1CnK9"}}
+{"id": "t281", "split": "heldout", "text": "Show every movement in and out of stored-funds wallet fa_1TxL1", "gold": ["GetTreasuryTransactions"], "tags": [], "args": {"financial_account": "fa_1TxL1"}}
+{"id": "t282", "split": "heldout", "text": "Enable ACH sending on wallet fa_1FtM2", "gold": ["PostTreasuryFinancialAccountsFinancialAccountFeatures"], "tags": [], "args": {"financial_account": "fa_1FtM2"}}
+{"id": "t283", "split": "dev", "text": "Contest the unauthorised ACH pull rd_1UrN3 from our wallet", "gold": ["PostTreasuryDebitReversals"], "tags": [], "args": {"received_debit": "rd_1UrN3"}}
+{"id": "t284", "split": "dev", "text": "Generate a downloadable CSV of all November fee activity reconciled to bank withdrawals", "gold": ["PostReportingReportRuns"], "tags": []}
+{"id": "t285", "split": "heldout", "text": "Which kinds of downloadable financial statements are available to me?", "gold": ["GetReportingReportTypes"], "tags": []}
+{"id": "t286", "split": "heldout", "text": "Is the statement I requested, frr_1AbP4, ready to download?", "gold": ["GetReportingReportRunsReportRun"], "tags": [], "args": {"report_run": "frr_1AbP4"}}
+{"id": "t287", "split": "heldout", "text": "Show results of our saved SQL analytics that execute every night", "gold": ["GetSigmaScheduledQueryRuns"], "tags": []}
+{"id": "t288", "split": "dev", "text": "Prepare a price proposal for client cus_QpQ5 with 50 seats at the enterprise rate", "gold": ["PostQuotes"], "tags": []}
+{"id": "t289", "split": "heldout", "text": "the sales team needs a formal offer document for a 3-year deal with Acme", "gold": ["PostQuotes"], "tags": []}
+{"id": "t290", "split": "heldout", "text": "The client signed off on proposal qt_1OkR6; turn it into an active plan", "gold": ["PostQuotesQuoteAccept"], "tags": [], "args": {"quote": "qt_1OkR6"}}
+{"id": "t291", "split": "dev", "text": "Download proposal qt_1DlS7 as a document I can email", "gold": ["GetQuotesQuotePdf"], "tags": [], "args": {"quote": "qt_1DlS7"}}
+{"id": "t292", "split": "heldout", "text": "What FX conversion from USD to INR is Stripe using today?", "gold": ["GetExchangeRates", "GetExchangeRatesRateId"], "tags": ["ambiguous"]}
+{"id": "t293", "split": "dev", "text": "What currencies and payment methods can a seller based in Singapore accept?", "gold": ["GetCountrySpecs", "GetCountrySpecsCountry"], "tags": ["ambiguous"]}
+{"id": "t294", "split": "dev", "text": "In the sandbox, fast-forward simulated time on clock_1FfT8 by one month to see the renewal", "gold": ["PostTestHelpersTestClocksTestClockAdvance"], "tags": []}
+{"id": "t295", "split": "heldout", "text": "Create a sandbox time simulator frozen at 1 Jan 2027 to try out renewals", "gold": ["PostTestHelpersTestClocks"], "tags": []}
+{"id": "t296", "split": "dev", "text": "In the sandbox, simulate a shopper tapping a card on device tmr_1SimU9", "gold": ["PostTestHelpersTerminalReadersReaderPresentPaymentMethod"], "tags": [], "args": {"reader": "tmr_1SimU9"}}
+{"id": "t297", "split": "heldout", "text": "Simulate a staff member buying coffee with company plastic ic_1SimV1 in the sandbox", "gold": ["PostTestHelpersIssuingAuthorizations"], "tags": [], "args": {"card": "ic_1SimV1"}}
+{"id": "t298", "split": "dev", "text": "In sandbox, make pending money-back re_1ExpW2 time out", "gold": ["PostTestHelpersRefundsRefundExpire"], "tags": [], "args": {"refund": "re_1ExpW2"}}
+{"id": "t299", "split": "heldout", "text": "In sandbox, mark physical company plastic ic_1DlvX3 as having arrived at the employee", "gold": ["PostTestHelpersIssuingCardsCardShippingDeliver"], "tags": [], "args": {"card": "ic_1DlvX3"}}
+{"id": "t300", "split": "heldout", "text": "Buy 2 tonnes of carbon removal for our sustainability pledge", "gold": ["PostClimateOrders"], "tags": []}
+{"id": "t301", "split": "dev", "text": "Which carbon-removal offerings can we purchase, and at what price per tonne?", "gold": ["GetClimateProducts"], "tags": []}
+{"id": "t302", "split": "dev", "text": "Call off our carbon-removal purchase climorder_1CnY4", "gold": ["PostClimateOrdersOrderCancel"], "tags": [], "args": {"order": "climorder_1CnY4"}}
+{"id": "t303", "split": "dev", "text": "Which companies actually do the carbon removal we buy?", "gold": ["GetClimateSuppliers"], "tags": []}
+{"id": "t304", "split": "heldout", "text": "Store an API credential for our Stripe dashboard extension so it can use it later", "gold": ["PostAppsSecrets"], "tags": []}
+{"id": "t305", "split": "heldout", "text": "Let a buyer connect their bank login so we can read their balance before debiting", "gold": ["PostFinancialConnectionsSessions", "PostLinkAccountSessions"], "tags": ["ambiguous"]}
+{"id": "t306", "split": "dev", "text": "Get the latest balance from the bank the buyer connected, fca_1RfZ5", "gold": ["PostFinancialConnectionsAccountsAccountRefresh", "PostLinkedAccountsAccountRefresh"], "tags": ["ambiguous"], "args": {"account": "fca_1RfZ5", "features": ["balance"]}}
+{"id": "t307", "split": "dev", "text": "The buyer asked us to stop reading their bank data, fca_1DcA6", "gold": ["PostFinancialConnectionsAccountsAccountDisconnect", "PostLinkedAccountsAccountDisconnect"], "tags": ["ambiguous"], "args": {"account": "fca_1DcA6"}}
+{"id": "t308", "split": "dev", "text": "Show the last 90 days of bank statement lines from the buyer's linked bank fca_1TxB7", "gold": ["GetFinancialConnectionsTransactions"], "tags": [], "args": {"account": "fca_1TxB7"}}
+{"id": "t309", "split": "dev", "text": "Log a sale we collected through another processor so it shows up in our Stripe history", "gold": ["PostPaymentRecordsReportPayment"], "tags": []}
+{"id": "t310", "split": "heldout", "text": "Give the money back for the most recent order from rahul@example.com", "gold": ["PostRefunds", "PostChargesChargeRefunds", "PostChargesChargeRefund"], "tags": ["ambiguous", "multi_step"], "steps": [["GetCustomersSearch", "GetCustomers"], ["GetCharges", "GetPaymentIntents", "GetChargesSearch"], ["PostRefunds", "PostChargesChargeRefunds", "PostChargesChargeRefund"]]}
+{"id": "t311", "split": "dev", "text": "End every recurring plan for client cus_MxC8 and then erase them from our records", "gold": ["DeleteCustomersCustomer"], "tags": ["multi_step"], "steps": [["GetSubscriptions", "GetCustomersCustomerSubscriptions"], ["DeleteSubscriptionsSubscriptionExposedId", "DeleteCustomersCustomerSubscriptionsSubscriptionExposedId"], ["DeleteCustomersCustomer"]]}
+{"id": "t312", "split": "heldout", "text": "Find the chargeback on ch_3DpD9 and submit our shipping proof", "gold": ["PostDisputesDispute"], "tags": ["multi_step"], "steps": [["GetChargesChargeDispute", "GetDisputes"], ["PostDisputesDispute"]]}
+{"id": "t313", "split": "dev", "text": "Withdraw whatever is available right now to our bank", "gold": ["PostPayouts"], "tags": ["multi_step"], "steps": [["GetBalance"], ["PostPayouts"]]}
+{"id": "t314", "split": "heldout", "text": "Upload the courier receipt and attach it as evidence to chargeback dp_EvE1", "gold": ["PostDisputesDispute"], "tags": ["multi_step"], "steps": [["PostFiles"], ["PostDisputesDispute"]]}
+{"id": "t315", "split": "dev", "text": "Create the Gold tier at 999 rupees a month and give me a shareable buy URL for it", "gold": ["PostPaymentLinks"], "tags": ["multi_step"], "steps": [["PostProducts"], ["PostPrices"], ["PostPaymentLinks"]]}
+{"id": "t316", "split": "heldout", "text": "Onboard the bakery as a new marketplace seller and send them the KYC URL", "gold": ["PostAccountLinks"], "tags": ["multi_step"], "steps": [["PostAccounts"], ["PostAccountLinks"]]}
+{"id": "t317", "split": "dev", "text": "Find all bills overdue by more than 60 days and write them off as bad debt", "gold": ["PostInvoicesInvoiceMarkUncollectible"], "tags": ["multi_step"], "steps": [["GetInvoices", "GetInvoicesSearch"], ["PostInvoicesInvoiceMarkUncollectible"]]}
+{"id": "t318", "split": "heldout", "text": "Put every active plan of client cus_PsF2 on hold", "gold": ["PostSubscriptionsSubscriptionPause"], "tags": ["multi_step"], "steps": [["GetSubscriptions", "GetCustomersCustomerSubscriptions"], ["PostSubscriptionsSubscriptionPause"]]}
+{"id": "t319", "split": "dev", "text": "Move client cus_UpG3 from monthly to annual and give them the unused part of this month as store credit", "gold": ["PostCustomersCustomerBalanceTransactions"], "tags": ["multi_step"], "steps": [["PostSubscriptionsSubscriptionExposedId"], ["PostCustomersCustomerBalanceTransactions"]]}
+{"id": "t320", "split": "heldout", "text": "The marketplace order was returned: give the buyer their money and pull the seller's share back", "gold": ["PostTransfersIdReversals"], "tags": ["multi_step"], "steps": [["PostRefunds", "PostChargesChargeRefunds"], ["PostTransfersIdReversals"]]}
+{"id": "t321", "split": "heldout", "text": "Bill cus_BlH4 for 10 hours of consulting at 3,000 rupees an hour and email it to them", "gold": ["PostInvoicesInvoiceSend"], "tags": ["multi_step"], "steps": [["PostInvoiceitems", "PostInvoices"], ["PostInvoicesInvoiceFinalize"], ["PostInvoicesInvoiceSend"]]}
+{"id": "t322", "split": "heldout", "text": "This email keeps placing stolen-card orders: block it and refuse its pending order", "gold": ["PostRadarValueListItems"], "tags": ["multi_step"], "steps": [["PostRadarValueListItems"], ["PostPaymentIntentsIntentCancel"]]}
+{"id": "t323", "split": "heldout", "text": "Remove every saved card of client cus_CdJ5 that expires this year", "gold": ["PostPaymentMethodsPaymentMethodDetach"], "tags": ["multi_step"], "steps": [["GetCustomersCustomerPaymentMethods"], ["PostPaymentMethodsPaymentMethodDetach"]]}
+{"id": "t324", "split": "heldout", "text": "Ring up a 450 rupee coffee order and push it to the counter device tmr_1CfK6", "gold": ["PostTerminalReadersReaderProcessPaymentIntent", "PostTerminalReadersReaderCollectPaymentMethod"], "tags": ["ambiguous", "multi_step"], "steps": [["PostPaymentIntents"], ["PostTerminalReadersReaderProcessPaymentIntent", "PostTerminalReadersReaderCollectPaymentMethod"]]}
+{"id": "t325", "split": "heldout", "text": "Our employee Anita left the company; freeze all her company spend instruments", "gold": ["PostIssuingCardsCard"], "tags": ["multi_step"], "steps": [["GetIssuingCardholders"], ["GetIssuingCards"], ["PostIssuingCardsCard"]]}
+{"id": "t326", "split": "heldout", "text": "The client was overbilled by 1,000 rupees on their last bill; fix it with an adjustment", "gold": ["PostCreditNotes"], "tags": ["multi_step"], "steps": [["GetInvoices", "GetInvoicesSearch"], ["PostCreditNotes"]]}
+{"id": "t327", "split": "heldout", "text": "Sign up the new client Meera (meera@example.com) for the Team tier", "gold": ["PostSubscriptions", "PostCustomersCustomerSubscriptions"], "tags": ["ambiguous", "multi_step"], "steps": [["PostCustomers"], ["PostSubscriptions", "PostCustomersCustomerSubscriptions"]]}
+{"id": "t328", "split": "heldout", "text": "Check which URL gets our notifications and add chargeback events to it", "gold": ["PostWebhookEndpointsWebhookEndpoint"], "tags": ["multi_step"], "steps": [["GetWebhookEndpoints"], ["PostWebhookEndpointsWebhookEndpoint"]]}
+{"id": "t329", "split": "dev", "text": "The latest withdrawal to our bank looks wrong: find it and stop it", "gold": ["PostPayoutsPayoutCancel"], "tags": ["multi_step"], "steps": [["GetPayouts"], ["PostPayoutsPayoutCancel"]]}

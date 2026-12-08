@@ -1,0 +1,63 @@
+"""python -m tool_shortlist {fetch,eval,llm,report}
+
+  fetch    download Stripe's spec (pinned commit, sha256 checked) into data/
+  eval     retrieval strategies on dev and held-out -> results/retrieval.json, results/misses.md
+  llm      the LLM tier on the strategy dev chose; --picked runs both models in results/model_selection.json
+  report   results/RESULTS.md and results/recall_vs_tokens.png
+"""
+import argparse
+import json
+import sys
+
+from . import evaluate, report, spec, tier
+
+
+def main(argv=None):
+    sys.stdout.reconfigure(encoding="utf-8")
+    p = argparse.ArgumentParser(prog="tool_shortlist", description=__doc__,
+                                formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = p.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("fetch")
+    sub.add_parser("eval")
+    sub.add_parser("report")
+    q = sub.add_parser("llm")
+    q.add_argument("--picked", action="store_true", help="run the small and frontier models from model_selection.json")
+    q.add_argument("--model")
+    q.add_argument("--usd-in", type=float, default=0.0, help="$ per 1M prompt tokens")
+    q.add_argument("--usd-out", type=float, default=0.0, help="$ per 1M completion tokens")
+    q.add_argument("--base-url", default="https://openrouter.ai/api/v1")
+    q.add_argument("--api-key-env", default="OPENROUTER_API_KEY")
+    q.add_argument("--k", type=int, nargs="+", default=[10])
+    q.add_argument("--split", default="heldout", choices=["heldout", "dev", "all"])
+    q.add_argument("--max-calls", type=int, default=1000)
+    q.add_argument("--tool-choice", default="required", help="'required', or 'auto' for providers without it")
+    a = p.parse_args(argv)
+
+    if a.cmd == "fetch":
+        print(spec.fetch())
+    elif a.cmd == "eval":
+        r = evaluate.run()
+        for s in r["strategies"]:
+            print(f"{s['strategy']:22} {s['split']:8} R@1 {s['r@1']:.3f} R@10 {s['r@10']:.3f} "
+                  f"R@20 {s['r@20']:.3f} tokens@10 {s['tokens'][10]:.0f} p95 {s['p95_ms']} ms")
+        print("chosen for the LLM tier:", r["chosen_for_llm"], "| run:", r["run"])
+    elif a.cmd == "llm":
+        if a.picked:
+            sel = json.loads((evaluate.RESULTS / "model_selection.json").read_text(encoding="utf-8"))
+            runs = [(m["id"], m["usd_per_m_in"], m["usd_per_m_out"]) for m in (sel["small"], sel["frontier"])]
+        elif a.model:
+            runs = [(a.model, a.usd_in, a.usd_out)]
+        else:
+            p.error("llm needs --picked or --model")
+        for model, usd_in, usd_out in runs:
+            client = tier.llm.OpenAICompatible(model, a.base_url, a.api_key_env, tool_choice=a.tool_choice)
+            for k in a.k:
+                s = tier.run(client, model, usd_in, usd_out, k=k, split=a.split, max_calls=a.max_calls)
+                print(json.dumps(s))
+        report.build()
+    elif a.cmd == "report":
+        print(report.build())
+
+
+if __name__ == "__main__":
+    main()
