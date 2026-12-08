@@ -1,6 +1,7 @@
 """Measure every shortlisting strategy: recall@k, prompt tokens at k, latency. Settings are tuned on the dev split
 only; the held-out split is scored once with the settings dev picked."""
 import json
+import os
 import platform
 import time
 from pathlib import Path
@@ -106,7 +107,8 @@ def run(spec_path=None, out_dir: Path = RESULTS) -> dict:
     rows = tasks_mod.load()
     dev = [t for t in rows if t["split"] == "dev"]
     held = [t for t in rows if t["split"] == "heldout"]
-    so = tasks_mod.load_stackoverflow()  # external: scored only, never used to choose anything
+    external = {k: tasks_mod.load_stackoverflow(*v, split=k) for k, v in tasks_mod.EXTERNAL.items()}
+    so = external["so_tuning"] + external["so_fresh"]  # external: never used to choose P8 settings
     r = Run(cards, guard)
     guard.check("loaded")
 
@@ -130,28 +132,33 @@ def run(spec_path=None, out_dir: Path = RESULTS) -> dict:
                 "router_bm25": {"fields": best_fields["bm25"], "groups": best_g},
                 "hybrid": {"fields": best_fields["bm25"]}}
     settings.update({f"{k}+glossary": v for k, v in list(settings.items())})
+    settings.update({n: settings[n.removesuffix("+fix")] for n in retrieve.FIXED})  # same settings, fixes added
     strategies = []
-    for name in retrieve.STRATEGIES:
+    for name in retrieve.STRATEGIES + retrieve.FIXED:
         t_build = time.perf_counter()
         s = retrieve.build(name, cards, settings[name]["fields"], settings[name].get("groups", 3))
         guard.check(f"built {name}")
         build_ms = (time.perf_counter() - t_build) * 1000
-        for split, data in (("dev", dev), ("heldout", held), ("stackoverflow", so)):
+        for split, data in (("dev", dev), ("heldout", held), *external.items()):
             m = r.score(s, data)
             strategies.append({"strategy": name, "split": split, "settings": settings[name],
                                "index_build_ms": round(build_ms, 1), **m})
-    chosen = max((s for s in strategies if s["split"] == "dev"), key=lambda s: (s["r@10"], s["r@5"]))["strategy"]
+    chosen = max((s for s in strategies if s["split"] == "dev" and s["strategy"] in retrieve.STRATEGIES),
+                 key=lambda s: (s["r@10"], s["r@5"]))["strategy"]
     by_name = {c.name: c for c in cards}
-    so_meta = {"titles_sampled": sum(1 for _ in tasks_mod.SO_RAW.open(encoding="utf-8")),
-               "labels": {k: sum(v["label"] == k for v in json.loads(tasks_mod.SO_LABELS.read_text(encoding="utf-8")).values())
-                          for k in ("op", "no_single_op", "drop")},
-               "ambiguous": sum("ambiguous" in t["tags"] for t in so),
-               "uses_an_endpoint_word": sum(bool(tasks_mod.violations(t, by_name)) for t in so)}
-    worded = {t["id"] for t in so if tasks_mod.violations(t, by_name)}
-    so_meta["r@10_by_wording"] = {
-        s["strategy"]: {"uses_endpoint_word": recall([r["rank"] for r in s["rows"] if r["id"] in worded], 10),
-                        "no_endpoint_word": recall([r["rank"] for r in s["rows"] if r["id"] not in worded], 10)}
-        for s in strategies if s["split"] == "stackoverflow"}
+    so_meta = {}
+    for split, (raw, lab) in tasks_mod.EXTERNAL.items():
+        labels = json.loads(lab.read_text(encoding="utf-8"))
+        rows_x = external[split]
+        worded = {t["id"] for t in rows_x if tasks_mod.violations(t, by_name)}
+        so_meta[split] = {
+            "titles_sampled": len(labels),
+            "labels": {k: sum(v["label"] == k for v in labels.values()) for k in ("op", "no_single_op", "drop")},
+            "ambiguous": sum("ambiguous" in t["tags"] for t in rows_x), "uses_an_endpoint_word": len(worded),
+            "r@10_by_wording": {
+                s["strategy"]: {"uses_endpoint_word": recall([r["rank"] for r in s["rows"] if r["id"] in worded], 10),
+                                "no_endpoint_word": recall([r["rank"] for r in s["rows"] if r["id"] not in worded], 10)}
+                for s in strategies if s["split"] == split}}
 
     # 3. circular control: query = the operation's own summary, i.e. what a benchmark measures when its requests
     #    reuse the API's words. Not a result; the gap between this and the real rows is the point.
@@ -211,3 +218,35 @@ def write_misses(out_dir: Path, rows: list, scored: list) -> None:
                 lines.append(f"  - top5: {', '.join(row['top'][:5])}")
         lines.append("")
     (out_dir / "misses.md").write_text("\n".join(lines), encoding="utf-8")
+
+
+def run_embed(spec_path=None, out_dir: Path = RESULTS) -> dict:
+    """The embedding baseline on every split. A separate run and file: it loads a model, so it has its own RAM gate
+    (start at >= 1.5 GB free, abort below 1.0 GB) and a higher memory ceiling than the lexical eval."""
+    from . import embed
+    guard = Guard(min_free_gb=embed.FLOOR_GB, max_rss_mb=embed.MAX_RSS_MB)
+    t0 = time.perf_counter()
+    cards = spec.load(spec_path)
+    rows = tasks_mod.load()
+    splits = {"dev": [t for t in rows if t["split"] == "dev"], "heldout": [t for t in rows if t["split"] == "heldout"],
+              **{k: tasks_mod.load_stackoverflow(*v, split=k) for k, v in tasks_mod.EXTERNAL.items()}}
+    t_load = time.perf_counter()
+    embedder = embed.Embedder()
+    load_ms = (time.perf_counter() - t_load) * 1000
+    guard.check("model loaded")
+    r = Run(cards, guard)
+    out = []
+    for s in embed.strategies(cards, embedder, guard):
+        for split, data in splits.items():
+            m = r.score(s, data)
+            build_ms = s.build_ms if isinstance(s, embed.EmbedStrategy) else s.a.build_ms  # fused: the embed half
+            out.append({"strategy": s.name, "split": split, "index_build_ms": round(build_ms, 1), **strip(m)})
+    result = {"model": {"repo": embed.REPO, "revision": embed.REVISION, "licence": "MIT", "runtime": "onnxruntime",
+                        "sha256": embed.SHA, "query_prefix": embed.QUERY_PREFIX, "load_ms": round(load_ms, 1)},
+              "strategies": out,
+              "host": f"a GitHub Actions runner ({os.cpu_count()} CPUs)" if os.environ.get("GITHUB_ACTIONS")
+              else f"a laptop CPU ({os.cpu_count()} logical CPUs)",
+              "run": {"seconds": round(time.perf_counter() - t0, 1), "python": platform.python_version(),
+                      **guard.summary()}}
+    (out_dir / "embedding.json").write_text(json.dumps(result, indent=1), encoding="utf-8")
+    return result

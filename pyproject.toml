@@ -11,6 +11,7 @@ dependencies = ["numpy", "scipy", "scikit-learn>=1.5", "matplotlib", "tiktoken",
 
 [project.optional-dependencies]
 dev = ["pytest"]
+embed = ["onnxruntime==1.32.0", "tokenizers==0.22.1"]  # the bge-small baseline only; pinned
 
 [tool.setuptools]
 packages = ["tool_shortlist"]

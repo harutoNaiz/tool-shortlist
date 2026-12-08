@@ -36,7 +36,7 @@ def load(results_dir: Path):
 
 
 def plot(r: dict, path: Path) -> None:
-    rows = [s for s in r["strategies"] if s["split"] == "heldout"]
+    rows = [s for s in r["strategies"] if s["split"] == "heldout" and not s["strategy"].endswith("+fix")]
     fig, ax = plt.subplots(figsize=(8.2, 4.8), dpi=130)
     for s in rows:
         base, gloss = s["strategy"].split("+")[0], "+" in s["strategy"]
@@ -72,6 +72,71 @@ def plot(r: dict, path: Path) -> None:
     plt.close(fig)
 
 
+def external(r: dict, held: list, chosen: str, results_dir: Path) -> list:
+    """Stack Overflow sections: the P8b check, the P8c fixes (tuned on one draw, measured on a fresh one), embeddings."""
+    by = {(s["strategy"], s["split"]): s for s in r["strategies"]}
+    emb_path = results_dir / "embedding.json"
+    emb = json.loads(emb_path.read_text(encoding="utf-8")) if emb_path.exists() else None
+    if emb:
+        by.update({(s["strategy"], s["split"]): s for s in emb["strategies"]})
+    ci = lambda x: f"{pct(x['r@10'])} ({pct(x['r@10_ci95'][0])}-{pct(x['r@10_ci95'][1])})"  # noqa: E731
+    mt, mf = r["stackoverflow"]["so_tuning"], r["stackoverflow"]["so_fresh"]
+    L = ["## External check: real Stack Overflow titles\n",
+         f"Two random draws of titles tagged stripe-payments (fixed seeds, DATASET.md). **Tuning** "
+         f"({mt['titles_sampled']} titles, {mt['labels']['op']} scored) was the P8b check; since P8c it is the set the "
+         f"fixes were chosen on. **Fresh** ({mf['titles_sampled']} titles, {mf['labels']['op']} scored) was drawn and "
+         f"labelled after the fixes were committed and frozen, and nothing was changed after it was scored. Titles "
+         f"that are SDK, frontend or app-code questions ({mt['labels']['drop']} + {mf['labels']['drop']}) or that no "
+         f"single operation answers ({mt['labels']['no_single_op']} + {mf['labels']['no_single_op']}) are not scored. "
+         f"{mt['uses_an_endpoint_word']}/{mt['labels']['op']} tuning and {mf['uses_an_endpoint_word']}/"
+         f"{mf['labels']['op']} fresh titles use a word from their own endpoint's path.\n",
+         "| strategy | own held-out R@10 (95% CI) | tuning R@1 | tuning R@10 (95% CI) | tuning R@20 | fresh R@1 | "
+         "fresh R@10 (95% CI) | fresh R@20 |", "|---|---|---|---|---|---|---|---|"]
+    names = [s["strategy"] for s in held] + ([s["strategy"] for s in emb["strategies"] if s["split"] == "heldout"]
+                                             if emb else [])
+    for n in names:
+        h, t, f = by[(n, "heldout")], by[(n, "so_tuning")], by[(n, "so_fresh")]
+        name = f"**{n}**" if n == chosen else n
+        L.append(f"| {name} | {ci(h)} | {pct(t['r@1'])} | {ci(t)} | {pct(t['r@20'])} | {pct(f['r@1'])} | {ci(f)} | "
+                 f"{pct(f['r@20'])} |")
+    L.append("\n### Fixed on tuning, measured on fresh\n")
+    L.append("`+fix` = a stemmer that also strips -ing/-ed/-e and splits camelCase, plus an SDK/client-concept alias "
+             "layer (`redirectToCheckout`, PaymentSheet, Cashier, ...). Both were chosen by reading the tuning set's "
+             "misses. R@10 change from adding them:\n")
+    L.append("| strategy | own held-out | tuning (chosen on) | fresh (unseen) |")
+    L.append("|---|---|---|---|")
+    for n in [x for x in names if x.endswith("+fix")]:
+        base = n.removesuffix("+fix")
+        d = lambda split: (by[(n, split)]["r@10"] - by[(base, split)]["r@10"]) * 100  # noqa: E731
+        L.append(f"| {base} → {n} | {d('heldout'):+.1f} pts | {d('so_tuning'):+.1f} pts | {d('so_fresh'):+.1f} pts |")
+    for split, m in (("tuning", mt), ("fresh", mf)):
+        w = m["r@10_by_wording"]
+        L.append(f"\n{split} R@10 by wording, titles with an endpoint word ({m['uses_an_endpoint_word']}) vs without "
+                 f"({m['labels']['op'] - m['uses_an_endpoint_word']}): " + "; ".join(
+                     f"{k} {pct(v['uses_endpoint_word'])} vs {pct(v['no_endpoint_word'])}" for k, v in w.items()
+                     if not k.startswith("char")) + ".")
+    L.append("")
+    if emb:
+        md, run = emb["model"], emb["run"]
+        L.append("### Embedding baseline\n")
+        L.append(f"`{md['repo']}` (licence {md['licence']}) at revision `{md['revision'][:7]}`, through "
+                 f"{md['runtime']} on CPU, sha256-checked. Cards are embedded as-is (no glossary); queries get bge's "
+                 f"retrieval instruction. `embed+bm25_glossary` fuses it with bm25+glossary by reciprocal rank. "
+                 f"Model load {md['load_ms'] / 1000:.1f} s; peak RSS {run['peak_rss_mb']} MB; measured on "
+                 f"{emb.get('host', 'a GitHub Actions runner')}.\n")
+        L.append("| strategy | index build s | p95 ms per request | dev R@10 | held-out R@10 | tuning R@10 | fresh R@10 |")
+        L.append("|---|---|---|---|---|---|---|")
+        for n in ["bm25+glossary"] + [s["strategy"] for s in emb["strategies"] if s["split"] == "heldout"]:
+            g = lambda split: by[(n, split)]  # noqa: E731
+            build = f"{g('heldout')['index_build_ms'] / 1000:.1f}" if "index_build_ms" in g("heldout") else "< 0.1"
+            L.append(f"| {n} | {build} | {g('heldout')['p95_ms']} | {pct(g('dev')['r@10'])} | "
+                     f"{pct(g('heldout')['r@10'])} | {pct(g('so_tuning')['r@10'])} | {pct(g('so_fresh')['r@10'])} |")
+        L.append("")
+    else:
+        L.append("*Embedding baseline: not run yet (`python -m tool_shortlist embed`, needs >= 1.5 GB free RAM).*\n")
+    return L
+
+
 def build(results_dir: Path = RESULTS) -> str:
     r, sel, llm = load(results_dir)
     models = [("small", sel["small"]), ("frontier", sel["frontier"])]
@@ -105,27 +170,7 @@ def build(results_dir: Path = RESULTS) -> str:
              f"compact cards would be at least {full:,} tokens per request ($refs not even expanded).\n")
     L.append("![recall vs prompt tokens](recall_vs_tokens.png)\n")
 
-    so_rows = {s["strategy"]: s for s in r["strategies"] if s["split"] == "stackoverflow"}
-    if so_rows:
-        m = r["stackoverflow"]
-        L.append("## External check: real Stack Overflow titles\n")
-        L.append(f"{m['titles_sampled']} titles tagged stripe-payments, sampled at random with fixed seeds "
-                 f"(DATASET.md). {m['labels']['op']} ask for one API operation and are scored; "
-                 f"{m['labels']['no_single_op']} are about the API but no single operation answers them; "
-                 f"{m['labels']['drop']} are SDK, frontend or app-code questions. The glossary was frozen before "
-                 f"any title was read and nothing was tuned on them. {m['uses_an_endpoint_word']} of "
-                 f"{m['labels']['op']} titles use a word from their own endpoint's path (developers talk API).\n")
-        L.append("| strategy | own held-out R@10 (95% CI) | SO R@1 | SO R@5 | SO R@10 (95% CI) | SO R@20 |")
-        L.append("|---|---|---|---|---|---|")
-        for s in held:
-            o = so_rows[s["strategy"]]
-            ci = lambda x: f"{pct(x['r@10'])} ({pct(x['r@10_ci95'][0])}-{pct(x['r@10_ci95'][1])})"  # noqa: E731
-            name = f"**{s['strategy']}**" if s["strategy"] == chosen else s["strategy"]
-            L.append(f"| {name} | {ci(s)} | {pct(o['r@1'])} | {pct(o['r@5'])} | {ci(o)} | {pct(o['r@20'])} |")
-        w = m["r@10_by_wording"]
-        L.append(f"\nSO R@10 by wording: titles that use an endpoint word ({m['uses_an_endpoint_word']}) vs those that "
-                 f"don't ({m['labels']['op'] - m['uses_an_endpoint_word']}, too few to lean on): " + "; ".join(
-                     f"{k} {pct(v['uses_endpoint_word'])} vs {pct(v['no_endpoint_word'])}" for k, v in w.items()) + ".\n")
+    L += external(r, held, chosen, results_dir)
 
     L.append("## LLM tier: pick one tool from the shortlist\n")
     L.append("A model gets the request and the top-k tools and must call one. *In shortlist* caps what any model can "

@@ -92,7 +92,7 @@
 - t327 rank=14 gold=PostSubscriptions|PostCustomersCustomerSubscriptions :: Sign up the new client Meera (meera@example.com) for the Team tier
   - top5: PostPrices, GetCustomersCustomerSubscriptionsSubscriptionExposedId, GetPricesPrice, DeleteCustomersCustomerSubscriptionsSubscriptionExposedIdDiscount, GetCustomersCustomerSubscriptionsSubscriptionExposedIdDiscount
 
-## hybrid+glossary / stackoverflow
+## hybrid+glossary / so_tuning
 - so004 rank=12 gold=PostCharges|PostPaymentIntents :: Stripe + Apple Pay: Can I charge any amount I want if I have a token?
   - top5: GetApplePayDomainsDomain, PostApplePayDomains, DeleteApplePayDomainsDomain, GetApplePayDomains, GetTokensToken
 - so006 rank=32 gold=PostSubscriptions|PostInvoiceitems|PostCheckoutSessions :: One time fee and recurring after with Stripe and Laravel Cashier
@@ -125,3 +125,41 @@
   - top5: PostPayoutsPayoutCancel, PostTreasuryOutboundPaymentsIdCancel, PostPaymentIntentsIntentCancel, PostClimateOrdersOrderCancel, DeleteSubscriptionsSubscriptionExposedId
 - so151 rank=347 gold=GetCheckoutSessionsSessionLineItems|GetCheckoutSessionsSession :: Stripe get product id for one-time payments
   - top5: PostPrices, GetProductsId, DeleteProductsProductFeaturesId, GetClimateProductsProduct, PostClimateOrders
+
+## hybrid+glossary / so_fresh
+- fr017 rank=27 gold=PostCharges|PostPaymentIntents :: Getting error while making charges on connected Standalone Acount(Stripe)
+  - top5: GetBalanceSettings, PostBalanceSettings, PostTransfers, PostThreeDSecureAuthentications, GetTaxTransactionsTransactionLineItems
+- fr039 rank=94 gold=PostPaymentIntents|PostCharges :: dont save a customer in stripe
+  - top5: GetSetupIntents, GetCustomersCustomerBankAccountsId, GetCustomersCustomerSourcesId, GetCustomersCustomer, PostSetupIntents
+- fr062 rank=28 gold=PostCheckoutSessions|PostBillingPortalSessions :: Cannot update credit card using session
+  - top5: PostCheckoutSessionsSession, PostCreditNotesId, PostBillingCreditGrantsId, PostLinkAccountSessions, PostIdentityVerificationSessionsSession
+- fr071 rank=76 gold=PostCustomers :: Invalid request error while creating customer in Stripe
+  - top5: PostFiles, PostRadarPaymentEvaluations, GetChargesCharge, PostForwardingRequests, GetSourcesSource
+- fr080 rank=17 gold=PostPaymentIntents :: Application fees error in Stripe Terminal (Direct charge)
+  - top5: GetApplicationFees, PostApplicationFeesIdRefunds, GetApplicationFeesId, PostApplicationFeesIdRefund, PostTerminalReadersReaderRefundPayment
+- fr086 rank=64 gold=PostCheckoutSessions :: Stripe.Net "No Such Price Error" Error While Creating Stripe Session
+  - top5: PostTransfers, PostLinkAccountSessions, PostFinancialConnectionsSessions, PostPaymentIntents, PostPayouts
+- fr100 rank=22 gold=PostSubscriptionsSubscriptionExposedId|PostCustomersCustomer|PostPaymentMethodsPaymentMethodAttach :: Update stripe subscription payment card details rails
+  - top5: PostSubscriptionItemsItem, PostPaymentMethodsPaymentMethod, PostSubscriptionsSubscriptionResume, DeleteSubscriptionItemsItem, PostInvoicesInvoicePay
+- fr103 rank=29 gold=PostSubscriptions|PostCustomersCustomerSubscriptions :: Creating subscription in stripe
+  - top5: PostSubscriptionsSubscriptionResume, GetSubscriptionItems, DeleteSubscriptionItemsItem, GetSubscriptionsSubscriptionExposedId, PostSubscriptionsSubscriptionMigrate
+- fr108 rank=156 gold=PostInvoicesCreatePreview :: Stripe Plan Pricing with Coupon Applied without charging the customer
+  - top5: DeleteCouponsCoupon, DeleteCustomersCustomerSubscriptionsSubscriptionExposedIdDiscount, DeleteCustomersCustomerDiscount, PostCoupons, GetCouponsCoupon
+- fr111 rank=15 gold=GetBalanceTransactionsId|GetBalanceTransactions|GetTransfersTransfer :: Stripe API: How do you find the exchange rate and amount in foreign currency of a cross border transfer to a Connect Account?
+  - top5: GetExchangeRates, GetExchangeRatesRateId, PostTransfers, PostAccounts, PostPayouts
+- fr124 rank=26 gold=GetChargesCharge|GetPaymentIntentsIntent :: How to retrieve receipt_url upon successful payment completion in Stripe
+  - top5: GetFilesFile, PostTestHelpersTerminalReadersReaderSucceedInputCollection, GetPaymentLinksPaymentLink, PostPaymentIntentsIntentConfirm, PostCheckoutSessions
+- fr127 rank=28 gold=PostCheckoutSessions|GetInvoicesInvoice :: create and get Invoice information after one-time payment in stripe
+  - top5: PostInvoicesInvoicePay, GetInvoiceitems, GetInvoiceitemsInvoiceitem, GetInvoicePayments, DeleteInvoicesInvoice
+- fr152 rank=185 gold=PostInvoiceitems|PostSubscriptionItems :: Additional payment on top of defined Plan in Stripe using asp.net
+  - top5: PostSetupIntentsIntentConfirm, PostPaymentIntentsIntentConfirm, PostTopups, GetPaymentIntentsSearch, PostInvoicesInvoiceFinalize
+- fr153 rank=55 gold=GetPaymentIntentsIntent|GetChargesCharge|GetCheckoutSessionsSession :: Unable to verify stripe payment correctly in controller
+  - top5: PostSourcesSourceVerify, PostPaymentIntentsIntentVerifyMicrodeposits, PostCustomersCustomerSourcesIdVerify, PostCustomersCustomerBankAccountsIdVerify, PostAccountsAccount
+- fr154 rank=17 gold=GetCustomersCustomerPaymentMethods|GetCustomersCustomerCards|GetCustomersCustomerSources :: stripe api checking for existing card
+  - top5: GetEvents, GetTaxCodesId, GetSourcesSource, GetFilesFile, GetProductsId
+- fr156 rank=132 gold=PostCharges|PostPaymentIntents :: Stripe Connect: Charging an existing customer against a "connected" (Standalone) account
+  - top5: GetAccounts, DeleteAccountsAccount, PostAccountsAccount, PostTransfers, PostAccounts
+- fr185 rank=60 gold=GetPaymentIntentsIntent|GetChargesCharge :: stripe payment get payment description
+  - top5: PostSetupIntents, PostSetupIntentsIntent, PostPaymentRecordsIdReportPaymentAttemptInformational, PostTreasuryOutboundPayments, PostTopups
+- fr186 rank=14 gold=GetBalance :: Retrieve the balance for a Stripe Connect connected account?
+  - top5: GetBalanceSettings, GetFinancialConnectionsAccountsAccount, PostBalanceSettings, GetAccounts, GetLinkAccountSessionsSession

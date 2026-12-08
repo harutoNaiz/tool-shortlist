@@ -46,11 +46,14 @@ def violations(task: dict, cards_by_name: dict) -> list:
     return sorted({w for w in words if any(w.startswith(b) for b in banned)})
 
 
-SO_RAW = TASKS.with_name("stackoverflow_raw.jsonl")
+SO_RAW = TASKS.with_name("stackoverflow_raw.jsonl")  # the "tuning" set since P8c
 SO_LABELS = TASKS.with_name("stackoverflow_labels.json")
+SO_FRESH_RAW = TASKS.with_name("stackoverflow_fresh_raw.jsonl")  # drawn after the P8c fixes were frozen
+SO_FRESH_LABELS = TASKS.with_name("stackoverflow_fresh_labels.json")
+EXTERNAL = {"so_tuning": (SO_RAW, SO_LABELS), "so_fresh": (SO_FRESH_RAW, SO_FRESH_LABELS)}
 
 
-def load_stackoverflow(raw=SO_RAW, labels=SO_LABELS) -> list:
+def load_stackoverflow(raw=SO_RAW, labels=SO_LABELS, split="so_tuning") -> list:
     """Stack Overflow titles (CC BY-SA, see DATASET.md) that ask for one API operation, as request rows."""
     lab = json.loads(Path(labels).read_text(encoding="utf-8"))
     rows = []
@@ -58,6 +61,6 @@ def load_stackoverflow(raw=SO_RAW, labels=SO_LABELS) -> list:
         q = json.loads(line)
         lb = lab[q["id"]]
         if lb["label"] == "op":
-            rows.append({"id": q["id"], "split": "stackoverflow", "text": q["title"], "gold": lb["gold"],
+            rows.append({"id": q["id"], "split": split, "text": q["title"], "gold": lb["gold"],
                          "tags": ["ambiguous"] if len(lb["gold"]) > 1 else [], "link": q["link"]})
     return rows

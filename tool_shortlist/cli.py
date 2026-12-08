@@ -1,7 +1,8 @@
 """python -m tool_shortlist {fetch,eval,llm,report}
 
   fetch    download Stripe's spec (pinned commit, sha256 checked) into data/
-  eval     retrieval strategies on dev and held-out -> results/retrieval.json, results/misses.md
+  eval     retrieval strategies on dev, held-out and the Stack Overflow sets -> results/retrieval.json, misses.md
+  embed    the bge-small embedding baseline (needs >= 1.5 GB free RAM) -> results/embedding.json
   llm      the LLM tier on the strategy dev chose; --picked runs both models in results/model_selection.json
   report   results/RESULTS.md and results/recall_vs_tokens.png
 """
@@ -19,6 +20,7 @@ def main(argv=None):
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("fetch")
     sub.add_parser("eval")
+    sub.add_parser("embed")
     sub.add_parser("report")
     q = sub.add_parser("llm")
     q.add_argument("--picked", action="store_true", help="run the small and frontier models from model_selection.json")
@@ -41,6 +43,12 @@ def main(argv=None):
             print(f"{s['strategy']:22} {s['split']:8} R@1 {s['r@1']:.3f} R@10 {s['r@10']:.3f} "
                   f"R@20 {s['r@20']:.3f} tokens@10 {s['tokens'][10]:.0f} p95 {s['p95_ms']} ms")
         print("chosen for the LLM tier:", r["chosen_for_llm"], "| run:", r["run"])
+    elif a.cmd == "embed":
+        r = evaluate.run_embed()
+        for s in r["strategies"]:
+            print(f"{s['strategy']:22} {s['split']:9} R@1 {s['r@1']:.3f} R@10 {s['r@10']:.3f} R@20 {s['r@20']:.3f} "
+                  f"p95 {s['p95_ms']} ms build {s['index_build_ms']} ms")
+        print("run:", r["run"], "model load ms:", r["model"]["load_ms"])
     elif a.cmd == "llm":
         if a.picked:
             sel = json.loads((evaluate.RESULTS / "model_selection.json").read_text(encoding="utf-8"))

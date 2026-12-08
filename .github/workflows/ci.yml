@@ -35,5 +35,41 @@ jobs:
           assert old["all_tools"] == new["all_tools"] and old["chosen_for_llm"] == new["chosen_for_llm"]
           held = {s["strategy"]: s for s in new["strategies"] if s["split"] == "heldout"}
           assert held["bm25"]["r@10"] < 0.35 and held[new["chosen_for_llm"]]["r@10"] > 0.80
+          ext = {(s["strategy"], s["split"]): s["r@10"] for s in new["strategies"] if s["split"].startswith("so_")}
+          # P8c: the fixes lift the titles they were chosen on far more than the fresh ones
+          lift = lambda split: ext[("bm25+glossary+fix", split)] - ext[("bm25+glossary", split)]
+          assert lift("so_tuning") > 0.08 and lift("so_fresh") < 0.05, (lift("so_tuning"), lift("so_fresh"))
           print("reproduced:", {k: v["r@10"] for k, v in held.items()}, "peak RSS MB", new["run"]["peak_rss_mb"])
+          PY
+
+  embed:
+    # The bge-small embedding baseline. Its numbers in results/embedding.json come from this job (the dev laptop has
+    # < 1.5 GB free RAM, below the start gate for a model load). Uploads what it measured; checks recall is stable.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[embed]"
+      - run: cp results/embedding.json /tmp/committed.json || echo '{}' > /tmp/committed.json
+      - run: python -m tool_shortlist fetch
+      - run: python -m tool_shortlist embed
+      - uses: actions/upload-artifact@v4
+        with:
+          name: embedding
+          path: results/embedding.json
+      - name: recall matches the committed embedding results (within one request, for float drift across CPUs)
+        run: |
+          python - <<'PY'
+          import json
+          old, new = json.load(open("/tmp/committed.json")), json.load(open("results/embedding.json"))
+          if not old:
+              print("no committed embedding results yet"); raise SystemExit
+          n = {"dev": 201, "heldout": 128, "so_tuning": 43, "so_fresh": 45}
+          key = lambda r: {(s["strategy"], s["split"]): s for s in r["strategies"]}
+          for k, s in key(old).items():
+              for m in ("r@1", "r@5", "r@10", "r@20"):
+                  assert abs(s[m] - key(new)[k][m]) <= 1 / n[k[1]] + 1e-9, (k, m, s[m], key(new)[k][m])
+          print("reproduced; peak RSS MB", new["run"]["peak_rss_mb"])
           PY
