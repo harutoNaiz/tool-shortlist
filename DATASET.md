@@ -53,7 +53,7 @@ Tax, Identity, usage billing, Climate and the sandbox test helpers.
 - **Synthetic requests are tidier than real ones.** Real requests carry typos, two intents at once and missing ids.
 - **Some ambiguity is unlabelled.** A request can have a fair second answer that isn't in its gold set (see t035).
 
-# The external set: Stack Overflow titles
+# The external sets: Stack Overflow titles
 
 The caveat above ("one author") needed a measurement, so there is a second set that nobody on this project wrote.
 
@@ -93,3 +93,35 @@ under CC BY-SA, not MIT.
 **Known weaknesses.** 43 scored titles give wide intervals: R@10 has a 95% CI about ±14 points. Titles are terser
 than real requests to an agent. One title (so094) came back tagged only `stripe.net`, presumably through a tag
 synonym.
+
+## Draw 2: the fresh set (P8c)
+
+Since P8c, draw 1 above (so001-so160) is the **tuning** set: the two fixes, a stemmer for -ing/-ed/camelCase and the
+32 SDK-concept aliases in [sdk_aliases.py](tool_shortlist/sdk_aliases.py), were chosen by reading its misses.
+
+**Order of events.** Commit `b0adfcf` added the fixes and pinned them, with the glossary, by sha256 in
+[tests/test_frozen.py](tests/test_frozen.py). Draw 2 was fetched after that, labelled, and committed in `7bc4f8f`
+before any strategy ran on it. Nothing in the method changed after it was scored.
+
+**Sampling.** The same script, filters and year weighting, excluding every question in draw 1: seed 20261210 with 30
+draws (fr001-fr150), then seed 20261211 with 8 draws (fr151-fr190), because the first gave 32 single-operation titles
+and the target was about 40. The second batch was also drawn before any strategy ran on the set. About 40 more API
+calls in all.
+
+```
+python scripts/fetch_stackoverflow.py 20261210 --draws 30 --prefix fr --out tasks/stackoverflow_fresh_raw.jsonl --exclude tasks/stackoverflow_raw.jsonl
+python scripts/fetch_stackoverflow.py 20261211 --append --draws 8 --prefix fr --out tasks/stackoverflow_fresh_raw.jsonl --exclude tasks/stackoverflow_raw.jsonl
+```
+
+**Labels** ([tasks/stackoverflow_fresh_labels.json](tasks/stackoverflow_fresh_labels.json)), same rules and same
+labeller (Claude):
+
+| label | count | |
+|---|---|---|
+| op | 45 | 31 list several acceptable operations |
+| no_single_op | 31 | not scored |
+| drop | 114 | app code 32, SDK or setup 26, frontend 25, vendor or policy 18, webhook or CLI plumbing 13; not scored |
+
+39 of the 45 scored titles use a word from their own endpoint's path, so only 6 test the vocabulary gap, which is
+too few to say anything about it. [tasks/stackoverflow_fresh_raw.jsonl](tasks/stackoverflow_fresh_raw.jsonl) keeps
+link, date and CC BY-SA licence per row, as above, and is shared under CC BY-SA, not MIT.

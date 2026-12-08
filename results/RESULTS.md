@@ -42,6 +42,8 @@ Two random draws of titles tagged stripe-payments (fixed seeds, DATASET.md). **T
 | bm25+glossary+fix | 85.9% (78.9%-90.9%) | 27.9% | 72.1% (57.3%-83.2%) | 83.7% | 15.6% | 53.3% (39.1%-67.1%) | 71.1% |
 | router_bm25+glossary+fix | 83.6% (76.2%-89.0%) | 25.6% | 76.7% (62.3%-86.8%) | 81.4% | 15.6% | 64.4% (49.8%-76.8%) | 66.7% |
 | hybrid+glossary+fix | 87.5% (80.7%-92.2%) | 27.9% | 72.1% (57.3%-83.2%) | 86.1% | 20.0% | 60.0% (45.5%-73.0%) | 66.7% |
+| embed | 39.1% (31.0%-47.7%) | 23.3% | 69.8% (54.9%-81.4%) | 88.4% | 17.8% | 60.0% (45.5%-73.0%) | 80.0% |
+| embed+bm25_glossary | 72.7% (64.4%-79.6%) | 30.2% | 81.4% (67.4%-90.3%) | 88.4% | 20.0% | 60.0% (45.5%-73.0%) | 75.6% |
 
 ### Fixed on tuning, measured on fresh
 
@@ -57,7 +59,15 @@ tuning R@10 by wording, titles with an endpoint word (33) vs without (10): bm25 
 
 fresh R@10 by wording, titles with an endpoint word (39) vs without (6): bm25 53.8% vs 16.7%; router_bm25 66.7% vs 16.7%; hybrid 59.0% vs 16.7%; bm25+glossary 59.0% vs 16.7%; router_bm25+glossary 64.1% vs 16.7%; hybrid+glossary 66.7% vs 16.7%; bm25+glossary+fix 59.0% vs 16.7%; router_bm25+glossary+fix 71.8% vs 16.7%; hybrid+glossary+fix 66.7% vs 16.7%.
 
-*Embedding baseline: not run yet (`python -m tool_shortlist embed`, needs >= 1.5 GB free RAM).*
+### Embedding baseline
+
+`BAAI/bge-small-en-v1.5` (licence MIT) at revision `5c38ec7`, through onnxruntime on CPU, sha256-checked. Cards are embedded as-is (no glossary); queries get bge's retrieval instruction. `embed+bm25_glossary` fuses it with bm25+glossary by reciprocal rank. Model load 1.1 s; peak RSS 677.0 MB; measured on a GitHub Actions runner (2 CPUs).
+
+| strategy | index build s | p95 ms per request | dev R@10 | held-out R@10 | tuning R@10 | fresh R@10 |
+|---|---|---|---|---|---|---|
+| bm25+glossary | 0.0 | 0.2 | 85.6% | 88.3% | 60.5% | 53.3% |
+| embed | 31.4 | 15.56 | 42.8% | 39.1% | 69.8% | 60.0% |
+| embed+bm25_glossary | 31.4 | 15.58 | 80.6% | 72.7% | 81.4% | 60.0% |
 
 ## LLM tier: pick one tool from the shortlist
 
