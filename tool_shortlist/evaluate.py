@@ -54,6 +54,15 @@ class Run:
         return summarise(out, rows)
 
 
+def wilson(p: float, n: int, z: float = 1.96) -> tuple:
+    """95% interval for a proportion; small external sets need it."""
+    if not n:
+        return (None, None)
+    centre = (p + z * z / (2 * n)) / (1 + z * z / n)
+    half = z * ((p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5) / (1 + z * z / n)
+    return (round(centre - half, 4), round(centre + half, 4))
+
+
 def recall(ranks: list, k: int) -> float:
     return round(float(np.mean([r is not None and r <= k for r in ranks])), 4) if ranks else None
 
@@ -71,6 +80,7 @@ def summarise(scored: list, rows: list) -> dict:
     return {
         "n": len(scored),
         **{f"r@{k}": recall(ranks, k) for k in KS},
+        "r@10_ci95": wilson(recall(ranks, 10), len(ranks)) if ranks else (None, None),
         "mrr@20": round(float(np.mean([1 / r if r and r <= 20 else 0 for r in ranks])), 4),
         "tokens": {k: round(float(np.mean([s["tokens"][k] for s in scored])), 1) for k in KS},
         "p50_ms": round(float(np.percentile(ms, 50)), 2), "p95_ms": round(float(np.percentile(ms, 95)), 2),
@@ -96,6 +106,7 @@ def run(spec_path=None, out_dir: Path = RESULTS) -> dict:
     rows = tasks_mod.load()
     dev = [t for t in rows if t["split"] == "dev"]
     held = [t for t in rows if t["split"] == "heldout"]
+    so = tasks_mod.load_stackoverflow()  # external: scored only, never used to choose anything
     r = Run(cards, guard)
     guard.check("loaded")
 
@@ -125,11 +136,22 @@ def run(spec_path=None, out_dir: Path = RESULTS) -> dict:
         s = retrieve.build(name, cards, settings[name]["fields"], settings[name].get("groups", 3))
         guard.check(f"built {name}")
         build_ms = (time.perf_counter() - t_build) * 1000
-        for split, data in (("dev", dev), ("heldout", held)):
+        for split, data in (("dev", dev), ("heldout", held), ("stackoverflow", so)):
             m = r.score(s, data)
             strategies.append({"strategy": name, "split": split, "settings": settings[name],
                                "index_build_ms": round(build_ms, 1), **m})
     chosen = max((s for s in strategies if s["split"] == "dev"), key=lambda s: (s["r@10"], s["r@5"]))["strategy"]
+    by_name = {c.name: c for c in cards}
+    so_meta = {"titles_sampled": sum(1 for _ in tasks_mod.SO_RAW.open(encoding="utf-8")),
+               "labels": {k: sum(v["label"] == k for v in json.loads(tasks_mod.SO_LABELS.read_text(encoding="utf-8")).values())
+                          for k in ("op", "no_single_op", "drop")},
+               "ambiguous": sum("ambiguous" in t["tags"] for t in so),
+               "uses_an_endpoint_word": sum(bool(tasks_mod.violations(t, by_name)) for t in so)}
+    worded = {t["id"] for t in so if tasks_mod.violations(t, by_name)}
+    so_meta["r@10_by_wording"] = {
+        s["strategy"]: {"uses_endpoint_word": recall([r["rank"] for r in s["rows"] if r["id"] in worded], 10),
+                        "no_endpoint_word": recall([r["rank"] for r in s["rows"] if r["id"] not in worded], 10)}
+        for s in strategies if s["split"] == "stackoverflow"}
 
     # 3. circular control: query = the operation's own summary, i.e. what a benchmark measures when its requests
     #    reuse the API's words. Not a result; the gap between this and the real rows is the point.
@@ -160,6 +182,7 @@ def run(spec_path=None, out_dir: Path = RESULTS) -> dict:
                   "multi_step": sum("multi_step" in t["tags"] for t in rows),
                   "with_args": sum("args" in t for t in rows),
                   "with_id": sum(tasks_mod.has_id(t["text"]) for t in rows)},
+        "stackoverflow": so_meta,
         "tuning": tuning, "settings": settings, "chosen_for_llm": chosen, "circular_control": control,
         "all_tools": {"compact_schema_tokens": all_compact + tokens.count(tokens.SYSTEM) + 12,
                       "full_spec_schema_tokens": all_full,
@@ -170,7 +193,7 @@ def run(spec_path=None, out_dir: Path = RESULTS) -> dict:
     }
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "retrieval.json").write_text(json.dumps(result, indent=1), encoding="utf-8")
-    write_misses(out_dir, rows, [s for s in strategies if s["strategy"] == chosen])
+    write_misses(out_dir, rows + so, [s for s in strategies if s["strategy"] == chosen])
     return result
 
 

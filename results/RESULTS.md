@@ -8,19 +8,36 @@ $ columns are **estimates**: prompt tokens at k=10 (o200k count) plus 60 output 
 
 | strategy | R@1 | R@5 | R@10 | R@20 | tokens @10 | p95 ms | est. $/1K small @10 | est. $/1K frontier @10 |
 |---|---|---|---|---|---|---|---|---|
-| bm25 | 7.8% | 14.8% | 22.7% | 28.9% | 2,491 | 0.22 | $0.13 | $8.37 |
-| char | 4.7% | 13.3% | 18.8% | 32.0% | 2,223 | 1.94 | $0.12 | $7.57 |
-| router_bm25 | 7.0% | 12.5% | 19.5% | 28.1% | 3,020 | 0.51 | $0.16 | $9.96 |
-| hybrid | 5.5% | 14.1% | 23.4% | 29.7% | 2,538 | 2.82 | $0.13 | $8.51 |
-| bm25+glossary | 43.0% | 71.1% | 88.3% | 93.8% | 2,100 | 0.27 | $0.11 | $7.20 |
-| char+glossary | 35.9% | 64.1% | 82.0% | 89.1% | 1,714 | 2.16 | $0.0905 | $6.04 |
-| router_bm25+glossary | 41.4% | 70.3% | 85.2% | 90.6% | 2,181 | 0.5 | $0.11 | $7.44 |
-| **hybrid+glossary** | 39.8% | 74.2% | 85.9% | 94.5% | 1,963 | 3.01 | $0.10 | $6.79 |
+| bm25 | 7.8% | 14.8% | 22.7% | 28.9% | 2,491 | 0.46 | $0.13 | $8.37 |
+| char | 4.7% | 13.3% | 18.8% | 32.0% | 2,223 | 2.53 | $0.12 | $7.57 |
+| router_bm25 | 7.0% | 12.5% | 19.5% | 28.1% | 3,020 | 0.98 | $0.16 | $9.96 |
+| hybrid | 5.5% | 14.1% | 23.4% | 29.7% | 2,538 | 3.77 | $0.13 | $8.51 |
+| bm25+glossary | 43.0% | 71.1% | 88.3% | 93.8% | 2,100 | 0.48 | $0.11 | $7.20 |
+| char+glossary | 35.9% | 64.1% | 82.0% | 89.1% | 1,714 | 3.56 | $0.0905 | $6.04 |
+| router_bm25+glossary | 41.4% | 70.3% | 85.2% | 90.6% | 2,181 | 1.38 | $0.11 | $7.44 |
+| **hybrid+glossary** | 39.8% | 74.2% | 85.9% | 94.5% | 1,963 | 7.63 | $0.10 | $6.79 |
 | all 612 tools, compact cards | 100% by construction | | | | 107,891 | 0 | $5.40 | $324.57 |
 
 Bold = the strategy dev chose for the LLM tier (best dev R@10). Sending the spec's own schemas instead of compact cards would be at least 446,439 tokens per request ($refs not even expanded).
 
 ![recall vs prompt tokens](recall_vs_tokens.png)
+
+## External check: real Stack Overflow titles
+
+160 titles tagged stripe-payments, sampled at random with fixed seeds (DATASET.md). 43 ask for one API operation and are scored; 27 are about the API but no single operation answers them; 90 are SDK, frontend or app-code questions. The glossary was frozen before any title was read and nothing was tuned on them. 33 of 43 titles use a word from their own endpoint's path (developers talk API).
+
+| strategy | own held-out R@10 (95% CI) | SO R@1 | SO R@5 | SO R@10 (95% CI) | SO R@20 |
+|---|---|---|---|---|---|
+| bm25 | 22.7% (16.3%-30.6%) | 18.6% | 44.2% | 55.8% (41.1%-69.6%) | 62.8% |
+| char | 18.8% (12.9%-26.4%) | 11.6% | 25.6% | 53.5% (38.9%-67.5%) | 74.4% |
+| router_bm25 | 19.5% (13.6%-27.2%) | 18.6% | 39.5% | 55.8% (41.1%-69.6%) | 72.1% |
+| hybrid | 23.4% (16.9%-31.5%) | 18.6% | 46.5% | 60.5% (45.6%-73.6%) | 69.8% |
+| bm25+glossary | 88.3% (81.6%-92.8%) | 23.3% | 46.5% | 60.5% (45.6%-73.6%) | 76.7% |
+| char+glossary | 82.0% (74.5%-87.7%) | 18.6% | 41.9% | 62.8% (47.9%-75.6%) | 81.4% |
+| router_bm25+glossary | 85.2% (78.0%-90.3%) | 18.6% | 48.8% | 65.1% (50.2%-77.6%) | 76.7% |
+| **hybrid+glossary** | 85.9% (78.9%-90.9%) | 30.2% | 48.8% | 62.8% (47.9%-75.6%) | 79.1% |
+
+SO R@10 by wording: titles that use an endpoint word (33) vs those that don't (10, too few to lean on): bm25 66.7% vs 20.0%; char 60.6% vs 30.0%; router_bm25 63.6% vs 30.0%; hybrid 72.7% vs 20.0%; bm25+glossary 66.7% vs 40.0%; char+glossary 72.7% vs 30.0%; router_bm25+glossary 66.7% vs 60.0%; hybrid+glossary 72.7% vs 30.0%.
 
 ## LLM tier: pick one tool from the shortlist
 
@@ -67,4 +84,4 @@ Dev R@10 by strategy: bm25 16.4%, char 19.9%, router_bm25 17.9%, hybrid 18.4%, b
 
 ## Run
 
-Whole retrieval eval: 9.7 s on a laptop CPU (AMD64, Python 3.14.5). Peak process memory 249.3 MB; lowest free RAM seen 1.17 GB (the run aborts below 1.0 GB free or above 400 MB). Tokens: tiktoken o200k_base.
+Whole retrieval eval: 13.8 s on a laptop CPU (AMD64, Python 3.14.5). Peak process memory 249.9 MB; lowest free RAM seen 1.43 GB (the run aborts below 1.0 GB free or above 400 MB). Tokens: tiktoken o200k_base.

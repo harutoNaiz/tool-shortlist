@@ -105,6 +105,28 @@ def build(results_dir: Path = RESULTS) -> str:
              f"compact cards would be at least {full:,} tokens per request ($refs not even expanded).\n")
     L.append("![recall vs prompt tokens](recall_vs_tokens.png)\n")
 
+    so_rows = {s["strategy"]: s for s in r["strategies"] if s["split"] == "stackoverflow"}
+    if so_rows:
+        m = r["stackoverflow"]
+        L.append("## External check: real Stack Overflow titles\n")
+        L.append(f"{m['titles_sampled']} titles tagged stripe-payments, sampled at random with fixed seeds "
+                 f"(DATASET.md). {m['labels']['op']} ask for one API operation and are scored; "
+                 f"{m['labels']['no_single_op']} are about the API but no single operation answers them; "
+                 f"{m['labels']['drop']} are SDK, frontend or app-code questions. The glossary was frozen before "
+                 f"any title was read and nothing was tuned on them. {m['uses_an_endpoint_word']} of "
+                 f"{m['labels']['op']} titles use a word from their own endpoint's path (developers talk API).\n")
+        L.append("| strategy | own held-out R@10 (95% CI) | SO R@1 | SO R@5 | SO R@10 (95% CI) | SO R@20 |")
+        L.append("|---|---|---|---|---|---|")
+        for s in held:
+            o = so_rows[s["strategy"]]
+            ci = lambda x: f"{pct(x['r@10'])} ({pct(x['r@10_ci95'][0])}-{pct(x['r@10_ci95'][1])})"  # noqa: E731
+            name = f"**{s['strategy']}**" if s["strategy"] == chosen else s["strategy"]
+            L.append(f"| {name} | {ci(s)} | {pct(o['r@1'])} | {pct(o['r@5'])} | {ci(o)} | {pct(o['r@20'])} |")
+        w = m["r@10_by_wording"]
+        L.append(f"\nSO R@10 by wording: titles that use an endpoint word ({m['uses_an_endpoint_word']}) vs those that "
+                 f"don't ({m['labels']['op'] - m['uses_an_endpoint_word']}, too few to lean on): " + "; ".join(
+                     f"{k} {pct(v['uses_endpoint_word'])} vs {pct(v['no_endpoint_word'])}" for k, v in w.items()) + ".\n")
+
     L.append("## LLM tier: pick one tool from the shortlist\n")
     L.append("A model gets the request and the top-k tools and must call one. *In shortlist* caps what any model can "
              "score. Rows marked *not run* show only that ceiling: they need `OPENROUTER_API_KEY` and "

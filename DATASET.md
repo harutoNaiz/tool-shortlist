@@ -52,3 +52,44 @@ Tax, Identity, usage billing, Climate and the sandbox test helpers.
   users, or from someone who never saw the glossary, would be the stronger test.
 - **Synthetic requests are tidier than real ones.** Real requests carry typos, two intents at once and missing ids.
 - **Some ambiguity is unlabelled.** A request can have a fair second answer that isn't in its gold set (see t035).
+
+# The external set: Stack Overflow titles
+
+The caveat above ("one author") needed a measurement, so there is a second set that nobody on this project wrote.
+
+**Source.** Question titles tagged `stripe-payments` (the only Stripe tag; `stripe-api` doesn't exist), fetched from
+the public Stack Exchange API v2.3 with no key, using about 100 calls in all, including a re-fetch of batch 1 after a
+script bug overwrote it (the anonymous quota is 300 a day). Only
+titles, question ids, links, dates and tags are kept. Stripe's docs were not used.
+[scripts/fetch_stackoverflow.py](scripts/fetch_stackoverflow.py) reproduces the sample as long as the questions
+still exist.
+
+**Sampling.** Anonymous calls can't page past page 25, so: count questions per year (2011-2025), draw years in
+proportion to those counts, pick a random moment in each drawn year, take the first 20 questions from that moment,
+keep 5 at random. Batch 1 (seed 20261208, so001-so080) gave only 21 titles about a single operation. Before running
+any strategy on either batch, I drew batch 2 (seed 20261209, so081-so160) to reach a usable size. Every draw landed
+in 2016-2024.
+
+**Order of events.** The glossary was frozen first: commit `57ac647` pins its sha256 in
+[tests/test_frozen.py](tests/test_frozen.py), and it is unchanged since `82f6770`, before any title was fetched.
+Titles were fetched and labelled after that. Every strategy then ran unchanged, and none of its settings were
+chosen with this set.
+
+**Labels** ([tasks/stackoverflow_labels.json](tasks/stackoverflow_labels.json)). The phrasing is independent; the
+labels are not. I (Claude, working for this repo) labelled every title, and the same judgement that wrote the
+glossary picked the gold operations. Each title got one of three labels:
+
+| label | count | meaning |
+|---|---|---|
+| op | 43 | one API operation answers it. 29 list several acceptable operations, e.g. Charges or PaymentIntents for "charge a token". |
+| no_single_op | 27 | about the API, but it is design, debugging or semantics ("which webhook events", "deposit then final payment"). Not scored. |
+| drop | 90 | not about choosing an operation: SDK or setup errors 26, app code 23, vendor or policy 16, frontend 15, webhook or CLI plumbing 10. Not scored. |
+
+**Licence and attribution.** Stack Overflow titles are user contributions under CC BY-SA: 2.5 before 2011-04-08, 3.0
+before 2018-05-02 and 4.0 after. Each row in [tasks/stackoverflow_raw.jsonl](tasks/stackoverflow_raw.jsonl) keeps
+its question link, post date and licence. The authors are the askers of the linked questions. That file is shared
+under CC BY-SA, not MIT.
+
+**Known weaknesses.** 43 scored titles give wide intervals: R@10 has a 95% CI about ±14 points. Titles are terser
+than real requests to an agent. One title (so094) came back tagged only `stripe.net`, presumably through a tag
+synonym.

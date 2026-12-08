@@ -44,3 +44,20 @@ def violations(task: dict, cards_by_name: dict) -> list:
     banned = set().union(*(path_words(cards_by_name[g].path) for g in task["gold"]))
     words = [stem(w) for w in re.findall(r"[a-z0-9]+", phrasing(task["text"]).lower())]
     return sorted({w for w in words if any(w.startswith(b) for b in banned)})
+
+
+SO_RAW = TASKS.with_name("stackoverflow_raw.jsonl")
+SO_LABELS = TASKS.with_name("stackoverflow_labels.json")
+
+
+def load_stackoverflow(raw=SO_RAW, labels=SO_LABELS) -> list:
+    """Stack Overflow titles (CC BY-SA, see DATASET.md) that ask for one API operation, as request rows."""
+    lab = json.loads(Path(labels).read_text(encoding="utf-8"))
+    rows = []
+    for line in Path(raw).read_text(encoding="utf-8").splitlines():
+        q = json.loads(line)
+        lb = lab[q["id"]]
+        if lb["label"] == "op":
+            rows.append({"id": q["id"], "split": "stackoverflow", "text": q["title"], "gold": lb["gold"],
+                         "tags": ["ambiguous"] if len(lb["gold"]) > 1 else [], "link": q["link"]})
+    return rows

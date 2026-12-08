@@ -20,7 +20,7 @@ def test_ids_unique_and_split_is_the_hash_rule():
 
 def test_jsonl_is_exactly_what_author_py_writes(tmp_path):
     before = (ROOT / "tasks" / "tasks.jsonl").read_text(encoding="utf-8")
-    subprocess.run([sys.executable, str(ROOT / "tasks" / "author.py")], check=True, capture_output=True)
+    subprocess.run([sys.executable, str(ROOT / "tasks" / "author.py")], check=True, capture_output=True, stdin=subprocess.DEVNULL)
     assert (ROOT / "tasks" / "tasks.jsonl").read_text(encoding="utf-8") == before
 
 

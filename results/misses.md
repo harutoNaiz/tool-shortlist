@@ -91,3 +91,37 @@
   - top5: GetCreditNotesId, PostCreditNotesId, GetCreditNotes, PostCreditNotesIdVoid, PostSubscriptionsSubscriptionExposedId
 - t327 rank=14 gold=PostSubscriptions|PostCustomersCustomerSubscriptions :: Sign up the new client Meera (meera@example.com) for the Team tier
   - top5: PostPrices, GetCustomersCustomerSubscriptionsSubscriptionExposedId, GetPricesPrice, DeleteCustomersCustomerSubscriptionsSubscriptionExposedIdDiscount, GetCustomersCustomerSubscriptionsSubscriptionExposedIdDiscount
+
+## hybrid+glossary / stackoverflow
+- so004 rank=12 gold=PostCharges|PostPaymentIntents :: Stripe + Apple Pay: Can I charge any amount I want if I have a token?
+  - top5: GetApplePayDomainsDomain, PostApplePayDomains, DeleteApplePayDomainsDomain, GetApplePayDomains, GetTokensToken
+- so006 rank=32 gold=PostSubscriptions|PostInvoiceitems|PostCheckoutSessions :: One time fee and recurring after with Stripe and Laravel Cashier
+  - top5: PostPrices, GetPlans, GetBalanceTransactions, GetBalanceHistory, GetPlansPlan
+- so008 rank=23 gold=GetInvoices|GetInvoicesSearch|GetCharges|GetChargesSearch|GetSubscriptionsSubscriptionExposedId :: Check if a monthly charge has been made in Stripe
+  - top5: GetChargesCharge, PostRefunds, PostChargesChargeRefunds, PostInvoicesInvoiceSend, PostPaymentIntentsIntentCancel
+- so014 rank=19 gold=PostCheckoutSessions|PostPaymentLinks :: How to add a fixed price button to a simple php contact form?
+  - top5: PostShippingRates, PostShippingRatesShippingRateToken, GetPricesPrice, PostPaymentMethodDomains, GetPaymentLinksPaymentLink
+- so018 rank=29 gold=PostSubscriptions|PostCustomersCustomerSubscriptions :: Creating a Stripe Subscription Python
+  - top5: GetSubscriptionItems, PostSubscriptionsSubscriptionResume, DeleteSubscriptionItemsItem, GetSubscriptionsSubscriptionExposedId, PostSubscriptionsSubscriptionMigrate
+- so028 rank=36 gold=PostCheckoutSessions :: How do I pass metadata through the Stripe redirectToCheckout function
+  - top5: PostAccountLinks, PostPaymentRecordsReportPayment, PostTerminalConnectionTokens, GetIdentityVerificationReportsReport, PostPayoutsPayout
+- so030 rank=12 gold=PostCharges|PostPaymentIntents|PostPaymentIntentsIntentConfirm :: How do I send Apple Pay Payment Token to Stripe to complete the charge?
+  - top5: DeleteApplePayDomainsDomain, GetApplePayDomainsDomain, PostApplePayDomains, GetApplePayDomains, PostPaymentMethodDomainsPaymentMethodDomainValidate
+- so072 rank=95 gold=PostCheckoutSessions|PostPaymentLinks|PostPaymentLinksPaymentLink :: Limit quantity number for a stripe product
+  - top5: GetProductsId, GetProductsProductFeatures, PostPrices, PostSubscriptionItemsItem, GetClimateProducts
+- so073 rank=26 gold=GetChargesCharge|GetPaymentIntentsIntent|GetEventsId :: How to verify if a transaction is genuine in Stripe?
+  - top5: PostSourcesSourceVerify, PostCustomersCustomerSourcesIdVerify, GetTaxTransactionsTransaction, PostCustomersCustomerBankAccountsIdVerify, GetSourcesSourceSourceTransactionsSourceTransaction
+- so097 rank=30 gold=PostSubscriptionsSubscriptionExposedId|PostSubscriptions :: Stripe Subscription - Update expired subscription
+  - top5: GetSubscriptionItems, DeleteSubscriptionItemsItem, PostSubscriptionItemsItem, GetSubscriptionsSubscriptionExposedId, PostSubscriptionsSubscriptionMigrate
+- so105 rank=11 gold=GetSubscriptions|GetSubscriptionsSearch :: How to retrieve Stripe customer having cancelled, unpaid or past_due subscription?
+  - top5: DeleteSubscriptionsSubscriptionExposedId, DeleteCustomersCustomerSubscriptionsSubscriptionExposedId, GetCustomersCustomerSubscriptionsSubscriptionExposedId, PostCustomersCustomer, GetCustomersCustomerSubscriptionsSubscriptionExposedIdDiscount
+- so127 rank=19 gold=GetCustomersCustomerCashBalanceTransactions|GetCustomersCustomerCashBalance|GetSourcesSourceSourceTransactions :: Check ACH credit transfer for customer in stripe using java
+  - top5: GetBillingCreditGrants, GetBillingCreditBalanceTransactions, GetCreditNotes, GetTransfersTransfer, GetBillingCreditBalanceSummary
+- so128 rank=11 gold=PostPaymentLinks :: Generate Recurrent Payment Link Stripe With Google Script
+  - top5: GetPaymentMethodDomainsPaymentMethodDomain, GetPaymentLinksPaymentLink, PostPaymentMethodDomains, PostPaymentMethodDomainsPaymentMethodDomain, PostSubscriptionsSubscriptionResume
+- so130 rank=14 gold=PostCheckoutSessions :: Navigating from landing page to create checkout session: The `price` parameter should be the ID of a price object, rather than the numerical price
+  - top5: GetCheckoutSessionsSession, GetPricesPrice, PostCheckoutSessionsSession, PostPricesPrice, PostCheckoutSessionsSessionExpire
+- so135 rank=28 gold=PostSubscriptionSchedules|PostSubscriptionsSubscriptionExposedId :: How to cancel stripe payments after x months?
+  - top5: PostPayoutsPayoutCancel, PostTreasuryOutboundPaymentsIdCancel, PostPaymentIntentsIntentCancel, PostClimateOrdersOrderCancel, DeleteSubscriptionsSubscriptionExposedId
+- so151 rank=347 gold=GetCheckoutSessionsSessionLineItems|GetCheckoutSessionsSession :: Stripe get product id for one-time payments
+  - top5: PostPrices, GetProductsId, DeleteProductsProductFeaturesId, GetClimateProductsProduct, PostClimateOrders
