@@ -1,0 +1,893 @@
+{
+"fr001": {
+"label": "drop",
+"why": "app_code_not_stripe"
+},
+"fr002": {
+"label": "no_single_op",
+"why": "unclear what is being updated"
+},
+"fr003": {
+"label": "op",
+"gold": [
+"PostCustomersCustomer"
+]
+},
+"fr004": {
+"label": "drop",
+"why": "sdk_or_setup"
+},
+"fr005": {
+"label": "drop",
+"why": "frontend"
+},
+"fr006": {
+"label": "drop",
+"why": "webhook_or_cli_plumbing"
+},
+"fr007": {
+"label": "drop",
+"why": "app_code_not_stripe"
+},
+"fr008": {
+"label": "drop",
+"why": "app_code_not_stripe"
+},
+"fr009": {
+"label": "op",
+"gold": [
+"PostCustomersCustomerSources",
+"PostCustomersCustomerCards",
+"PostPaymentMethodsPaymentMethodAttach"
+]
+},
+"fr010": {
+"label": "drop",
+"why": "sdk_or_setup"
+},
+"fr011": {
+"label": "drop",
+"why": "app_code_not_stripe"
+},
+"fr012": {
+"label": "drop",
+"why": "app_code_not_stripe"
+},
+"fr013": {
+"label": "drop",
+"why": "app_code_not_stripe"
+},
+"fr014": {
+"label": "op",
+"gold": [
+"GetCharges",
+"GetPaymentIntents",
+"GetChargesSearch",
+"GetPaymentIntentsSearch"
+]
+},
+"fr015": {
+"label": "drop",
+"why": "vendor_or_policy"
+},
+"fr016": {
+"label": "no_single_op",
+"why": "webhook delivery semantics"
+},
+"fr017": {
+"label": "op",
+"gold": [
+"PostCharges",
+"PostPaymentIntents"
+]
+},
+"fr018": {
+"label": "drop",
+"why": "webhook_or_cli_plumbing"
+},
+"fr019": {
+"label": "no_single_op",
+"why": "multi-account design"
+},
+"fr020": {
+"label": "drop",
+"why": "app_code_not_stripe"
+},
+"fr021": {
+"label": "drop",
+"why": "frontend"
+},
+"fr022": {
+"label": "drop",
+"why": "vendor_or_policy"
+},
+"fr023": {
+"label": "drop",
+"why": "app_code_not_stripe"
+},
+"fr024": {
+"label": "drop",
+"why": "app_code_not_stripe"
+},
+"fr025": {
+"label": "drop",
+"why": "sdk_or_setup"
+},
+"fr026": {
+"label": "op",
+"gold": [
+"PostCheckoutSessions",
+"PostSubscriptions"
+]
+},
+"fr027": {
+"label": "drop",
+"why": "frontend"
+},
+"fr028": {
+"label": "op",
+"gold": [
+"PostWebhookEndpointsWebhookEndpoint",
+"DeleteWebhookEndpointsWebhookEndpoint"
+]
+},
+"fr029": {
+"label": "drop",
+"why": "frontend"
+},
+"fr030": {
+"label": "op",
+"gold": [
+"GetSubscriptionsSubscriptionExposedId"
+]
+},
+"fr031": {
+"label": "drop",
+"why": "vendor_or_policy"
+},
+"fr032": {
+"label": "no_single_op",
+"why": "unclear which account"
+},
+"fr033": {
+"label": "drop",
+"why": "frontend"
+},
+"fr034": {
+"label": "drop",
+"why": "app_code_not_stripe"
+},
+"fr035": {
+"label": "drop",
+"why": "webhook_or_cli_plumbing"
+},
+"fr036": {
+"label": "drop",
+"why": "app_code_not_stripe"
+},
+"fr037": {
+"label": "drop",
+"why": "vendor_or_policy"
+},
+"fr038": {
+"label": "drop",
+"why": "frontend"
+},
+"fr039": {
+"label": "op",
+"gold": [
+"PostPaymentIntents",
+"PostCharges"
+]
+},
+"fr040": {
+"label": "drop",
+"why": "sdk_or_setup"
+},
+"fr041": {
+"label": "no_single_op",
+"why": "dunning settings design"
+},
+"fr042": {
+"label": "drop",
+"why": "vendor_or_policy"
+},
+"fr043": {
+"label": "op",
+"gold": [
+"PostAccountsAccount",
+"PostTokens"
+]
+},
+"fr044": {
+"label": "drop",
+"why": "app_code_not_stripe"
+},
+"fr045": {
+"label": "drop",
+"why": "webhook_or_cli_plumbing"
+},
+"fr046": {
+"label": "drop",
+"why": "sdk_or_setup"
+},
+"fr047": {
+"label": "drop",
+"why": "frontend"
+},
+"fr048": {
+"label": "drop",
+"why": "vendor_or_policy"
+},
+"fr049": {
+"label": "no_single_op",
+"why": "authorization expiry policy"
+},
+"fr050": {
+"label": "drop",
+"why": "app_code_not_stripe"
+},
+"fr051": {
+"label": "drop",
+"why": "app_code_not_stripe"
+},
+"fr052": {
+"label": "drop",
+"why": "sdk_or_setup"
+},
+"fr053": {
+"label": "no_single_op",
+"why": "3DS flow design"
+},
+"fr054": {
+"label": "drop",
+"why": "sdk_or_setup"
+},
+"fr055": {
+"label": "drop",
+"why": "frontend"
+},
+"fr056": {
+"label": "drop",
+"why": "vendor_or_policy"
+},
+"fr057": {
+"label": "drop",
+"why": "sdk_or_setup"
+},
+"fr058": {
+"label": "drop",
+"why": "app_code_not_stripe"
+},
+"fr059": {
+"label": "drop",
+"why": "frontend"
+},
+"fr060": {
+"label": "no_single_op",
+"why": "dashboard visibility"
+},
+"fr061": {
+"label": "no_single_op",
+"why": "debugging declines"
+},
+"fr062": {
+"label": "op",
+"gold": [
+"PostCheckoutSessions",
+"PostBillingPortalSessions"
+]
+},
+"fr063": {
+"label": "drop",
+"why": "webhook_or_cli_plumbing"
+},
+"fr064": {
+"label": "drop",
+"why": "sdk_or_setup"
+},
+"fr065": {
+"label": "drop",
+"why": "sdk_or_setup"
+},
+"fr066": {
+"label": "drop",
+"why": "app_code_not_stripe"
+},
+"fr067": {
+"label": "drop",
+"why": "frontend"
+},
+"fr068": {
+"label": "op",
+"gold": [
+"PostSubscriptionsSubscriptionExposedId",
+"PostSubscriptionItemsItem",
+"PostInvoices"
+]
+},
+"fr069": {
+"label": "drop",
+"why": "app_code_not_stripe"
+},
+"fr070": {
+"label": "no_single_op",
+"why": "balance concepts"
+},
+"fr071": {
+"label": "op",
+"gold": [
+"PostCustomers"
+]
+},
+"fr072": {
+"label": "drop",
+"why": "app_code_not_stripe"
+},
+"fr073": {
+"label": "op",
+"gold": [
+"PostCheckoutSessions"
+]
+},
+"fr074": {
+"label": "op",
+"gold": [
+"PostFiles"
+]
+},
+"fr075": {
+"label": "no_single_op",
+"why": "testing schedules (test clocks)"
+},
+"fr076": {
+"label": "drop",
+"why": "sdk_or_setup"
+},
+"fr077": {
+"label": "drop",
+"why": "app_code_not_stripe"
+},
+"fr078": {
+"label": "drop",
+"why": "webhook_or_cli_plumbing"
+},
+"fr079": {
+"label": "drop",
+"why": "sdk_or_setup"
+},
+"fr080": {
+"label": "op",
+"gold": [
+"PostPaymentIntents"
+]
+},
+"fr081": {
+"label": "op",
+"gold": [
+"PostSubscriptions",
+"PostCheckoutSessions"
+]
+},
+"fr082": {
+"label": "drop",
+"why": "sdk_or_setup"
+},
+"fr083": {
+"label": "drop",
+"why": "webhook_or_cli_plumbing"
+},
+"fr084": {
+"label": "no_single_op",
+"why": "third-party (Plaid) integration"
+},
+"fr085": {
+"label": "drop",
+"why": "vendor_or_policy"
+},
+"fr086": {
+"label": "op",
+"gold": [
+"PostCheckoutSessions"
+]
+},
+"fr087": {
+"label": "drop",
+"why": "sdk_or_setup"
+},
+"fr088": {
+"label": "drop",
+"why": "sdk_or_setup"
+},
+"fr089": {
+"label": "no_single_op",
+"why": "collect-and-payout design"
+},
+"fr090": {
+"label": "no_single_op",
+"why": "Connect description propagation design"
+},
+"fr091": {
+"label": "drop",
+"why": "webhook_or_cli_plumbing"
+},
+"fr092": {
+"label": "drop",
+"why": "app_code_not_stripe"
+},
+"fr093": {
+"label": "op",
+"gold": [
+"PostInvoicesInvoicePay",
+"PostSubscriptionsSubscriptionExposedId"
+]
+},
+"fr094": {
+"label": "drop",
+"why": "sdk_or_setup"
+},
+"fr095": {
+"label": "op",
+"gold": [
+"PostAccounts"
+]
+},
+"fr096": {
+"label": "drop",
+"why": "app_code_not_stripe"
+},
+"fr097": {
+"label": "no_single_op",
+"why": "duplicate-subscription debugging"
+},
+"fr098": {
+"label": "drop",
+"why": "app_code_not_stripe"
+},
+"fr099": {
+"label": "drop",
+"why": "frontend"
+},
+"fr100": {
+"label": "op",
+"gold": [
+"PostSubscriptionsSubscriptionExposedId",
+"PostCustomersCustomer",
+"PostPaymentMethodsPaymentMethodAttach"
+]
+},
+"fr101": {
+"label": "drop",
+"why": "frontend"
+},
+"fr102": {
+"label": "drop",
+"why": "webhook_or_cli_plumbing"
+},
+"fr103": {
+"label": "op",
+"gold": [
+"PostSubscriptions",
+"PostCustomersCustomerSubscriptions"
+]
+},
+"fr104": {
+"label": "drop",
+"why": "app_code_not_stripe"
+},
+"fr105": {
+"label": "op",
+"gold": [
+"PostAccounts",
+"PostAccountsAccount"
+]
+},
+"fr106": {
+"label": "drop",
+"why": "frontend"
+},
+"fr107": {
+"label": "op",
+"gold": [
+"GetCharges",
+"GetChargesSearch"
+]
+},
+"fr108": {
+"label": "op",
+"gold": [
+"PostInvoicesCreatePreview"
+]
+},
+"fr109": {
+"label": "drop",
+"why": "frontend"
+},
+"fr110": {
+"label": "drop",
+"why": "frontend"
+},
+"fr111": {
+"label": "op",
+"gold": [
+"GetBalanceTransactionsId",
+"GetBalanceTransactions",
+"GetTransfersTransfer"
+]
+},
+"fr112": {
+"label": "no_single_op",
+"why": "debugging a missing object"
+},
+"fr113": {
+"label": "op",
+"gold": [
+"PostPaymentIntentsIntentConfirm"
+]
+},
+"fr114": {
+"label": "op",
+"gold": [
+"GetPaymentIntentsIntent",
+"GetCheckoutSessionsSession"
+]
+},
+"fr115": {
+"label": "drop",
+"why": "frontend"
+},
+"fr116": {
+"label": "drop",
+"why": "webhook_or_cli_plumbing"
+},
+"fr117": {
+"label": "no_single_op",
+"why": "fulfilment pattern"
+},
+"fr118": {
+"label": "drop",
+"why": "app_code_not_stripe"
+},
+"fr119": {
+"label": "drop",
+"why": "webhook_or_cli_plumbing"
+},
+"fr120": {
+"label": "drop",
+"why": "sdk_or_setup"
+},
+"fr121": {
+"label": "drop",
+"why": "vendor_or_policy"
+},
+"fr122": {
+"label": "no_single_op",
+"why": "test-mode e-mail behaviour"
+},
+"fr123": {
+"label": "drop",
+"why": "frontend"
+},
+"fr124": {
+"label": "op",
+"gold": [
+"GetChargesCharge",
+"GetPaymentIntentsIntent"
+]
+},
+"fr125": {
+"label": "drop",
+"why": "app_code_not_stripe"
+},
+"fr126": {
+"label": "drop",
+"why": "sdk_or_setup"
+},
+"fr127": {
+"label": "op",
+"gold": [
+"PostCheckoutSessions",
+"GetInvoicesInvoice"
+]
+},
+"fr128": {
+"label": "no_single_op",
+"why": "testing payouts"
+},
+"fr129": {
+"label": "drop",
+"why": "sdk_or_setup"
+},
+"fr130": {
+"label": "drop",
+"why": "vendor_or_policy"
+},
+"fr131": {
+"label": "op",
+"gold": [
+"PostPaymentIntents",
+"PostCheckoutSessions",
+"PostCharges"
+]
+},
+"fr132": {
+"label": "drop",
+"why": "vendor_or_policy"
+},
+"fr133": {
+"label": "drop",
+"why": "frontend"
+},
+"fr134": {
+"label": "drop",
+"why": "app_code_not_stripe"
+},
+"fr135": {
+"label": "drop",
+"why": "app_code_not_stripe"
+},
+"fr136": {
+"label": "drop",
+"why": "vendor_or_policy"
+},
+"fr137": {
+"label": "no_single_op",
+"why": "data retention"
+},
+"fr138": {
+"label": "no_single_op",
+"why": "search across several resources"
+},
+"fr139": {
+"label": "no_single_op",
+"why": "debugging an incomplete payment"
+},
+"fr140": {
+"label": "drop",
+"why": "vendor_or_policy"
+},
+"fr141": {
+"label": "drop",
+"why": "webhook_or_cli_plumbing"
+},
+"fr142": {
+"label": "op",
+"gold": [
+"PostPaymentIntents",
+"PostCharges",
+"PostCheckoutSessions"
+]
+},
+"fr143": {
+"label": "drop",
+"why": "vendor_or_policy"
+},
+"fr144": {
+"label": "no_single_op",
+"why": "which webhook events"
+},
+"fr145": {
+"label": "drop",
+"why": "app_code_not_stripe"
+},
+"fr146": {
+"label": "drop",
+"why": "app_code_not_stripe"
+},
+"fr147": {
+"label": "no_single_op",
+"why": "integration design"
+},
+"fr148": {
+"label": "no_single_op",
+"why": "3DS during plan swap"
+},
+"fr149": {
+"label": "op",
+"gold": [
+"PostAccountsAccountExternalAccounts",
+"PostAccountsAccountBankAccounts"
+]
+},
+"fr150": {
+"label": "no_single_op",
+"why": "event payload"
+},
+"fr151": {
+"label": "drop",
+"why": "app_code_not_stripe"
+},
+"fr152": {
+"label": "op",
+"gold": [
+"PostInvoiceitems",
+"PostSubscriptionItems"
+]
+},
+"fr153": {
+"label": "op",
+"gold": [
+"GetPaymentIntentsIntent",
+"GetChargesCharge",
+"GetCheckoutSessionsSession"
+]
+},
+"fr154": {
+"label": "op",
+"gold": [
+"GetCustomersCustomerPaymentMethods",
+"GetCustomersCustomerCards",
+"GetCustomersCustomerSources"
+]
+},
+"fr155": {
+"label": "drop",
+"why": "vendor_or_policy"
+},
+"fr156": {
+"label": "op",
+"gold": [
+"PostCharges",
+"PostPaymentIntents"
+]
+},
+"fr157": {
+"label": "op",
+"gold": [
+"PostSources"
+]
+},
+"fr158": {
+"label": "drop",
+"why": "sdk_or_setup"
+},
+"fr159": {
+"label": "drop",
+"why": "frontend"
+},
+"fr160": {
+"label": "drop",
+"why": "vendor_or_policy"
+},
+"fr161": {
+"label": "op",
+"gold": [
+"PostCharges",
+"PostPaymentIntents"
+]
+},
+"fr162": {
+"label": "drop",
+"why": "vendor_or_policy"
+},
+"fr163": {
+"label": "drop",
+"why": "app_code_not_stripe"
+},
+"fr164": {
+"label": "drop",
+"why": "frontend"
+},
+"fr165": {
+"label": "drop",
+"why": "frontend"
+},
+"fr166": {
+"label": "no_single_op",
+"why": "test-mode funds debugging"
+},
+"fr167": {
+"label": "no_single_op",
+"why": "no direct lookup"
+},
+"fr168": {
+"label": "op",
+"gold": [
+"DeleteSubscriptionsSubscriptionExposedId",
+"PostSubscriptionsSubscriptionExposedId"
+]
+},
+"fr169": {
+"label": "drop",
+"why": "webhook_or_cli_plumbing"
+},
+"fr170": {
+"label": "no_single_op",
+"why": "debugging a charge"
+},
+"fr171": {
+"label": "drop",
+"why": "sdk_or_setup"
+},
+"fr172": {
+"label": "drop",
+"why": "frontend"
+},
+"fr173": {
+"label": "drop",
+"why": "sdk_or_setup"
+},
+"fr174": {
+"label": "drop",
+"why": "sdk_or_setup"
+},
+"fr175": {
+"label": "drop",
+"why": "vendor_or_policy"
+},
+"fr176": {
+"label": "drop",
+"why": "frontend"
+},
+"fr177": {
+"label": "drop",
+"why": "sdk_or_setup"
+},
+"fr178": {
+"label": "drop",
+"why": "sdk_or_setup"
+},
+"fr179": {
+"label": "drop",
+"why": "sdk_or_setup"
+},
+"fr180": {
+"label": "op",
+"gold": [
+"PostAccounts",
+"PostAccountsAccount"
+]
+},
+"fr181": {
+"label": "op",
+"gold": [
+"PostCheckoutSessions"
+]
+},
+"fr182": {
+"label": "no_single_op",
+"why": "no such operation"
+},
+"fr183": {
+"label": "op",
+"gold": [
+"PostPaymentIntentsIntentCapture"
+]
+},
+"fr184": {
+"label": "op",
+"gold": [
+"GetEventsId",
+"GetEvents"
+]
+},
+"fr185": {
+"label": "op",
+"gold": [
+"GetPaymentIntentsIntent",
+"GetChargesCharge"
+]
+},
+"fr186": {
+"label": "op",
+"gold": [
+"GetBalance"
+]
+},
+"fr187": {
+"label": "no_single_op",
+"why": "portal and invoice policy"
+},
+"fr188": {
+"label": "drop",
+"why": "app_code_not_stripe"
+},
+"fr189": {
+"label": "drop",
+"why": "frontend"
+},
+"fr190": {
+"label": "drop",
+"why": "frontend"
+}
+}

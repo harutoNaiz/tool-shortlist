@@ -10,7 +10,9 @@ Titles are user content under CC BY-SA (2.5 before 2011-04-08, 3.0 before 2018-0
 link and licence. Writes tasks/stackoverflow_raw.jsonl; labels live in tasks/stackoverflow_labels.json (see DATASET.md).
 
 Two batches were drawn: seed 20261208 (so001-so080) and, because only about a quarter of the first batch asks
-about an API operation, seed 20261209 (so081-so160), appended before any strategy was run on either.
+about an API operation, seed 20261209 (so081-so160), appended before any strategy was run on either. These 160 became
+the "tuning" set in P8c. The fresh set (P8c, after the fixes were frozen):
+  python scripts/fetch_stackoverflow.py 20261210 --draws 30 --prefix fr --out tasks/stackoverflow_fresh_raw.jsonl       --exclude tasks/stackoverflow_raw.jsonl
 """
 import gzip
 import html
@@ -44,13 +46,14 @@ def ts(year: int) -> int:
     return int(datetime(year, 1, 1, tzinfo=timezone.utc).timestamp())
 
 
-def main(seed: int = SEED, append: bool = False):
+def main(seed: int = SEED, append: bool = False, out: Path = OUT, draws: int = DRAWS, exclude=(), prefix="so"):
     rng = random.Random(seed)
-    old = [json.loads(x) for x in OUT.read_text(encoding="utf-8").splitlines()] if append and OUT.exists() else []
+    old = [json.loads(x) for x in out.read_text(encoding="utf-8").splitlines()] if append and out.exists() else []
+    excluded = {json.loads(x)["so_id"] for f in exclude for x in Path(f).read_text(encoding="utf-8").splitlines()}
     counts = {y: call(f"fromdate={ts(y)}&todate={ts(y + 1) - 1}&filter=total")["total"] for y in YEARS}
     print("questions per year:", counts)
-    rows, seen = [], {r["so_id"] for r in old}
-    for y in sorted(rng.choices(list(counts), weights=list(counts.values()), k=DRAWS)):
+    rows, seen = [], {r["so_id"] for r in old} | excluded
+    for y in sorted(rng.choices(list(counts), weights=list(counts.values()), k=draws)):
         start = rng.randrange(ts(y), ts(y + 1))
         d = call(f"pagesize=20&order=asc&sort=creation&fromdate={start}")
         items = [q for q in sorted(d["items"], key=lambda q: q["question_id"]) if q["question_id"] not in seen]
@@ -61,11 +64,19 @@ def main(seed: int = SEED, append: bool = False):
                          "created": datetime.fromtimestamp(q["creation_date"], timezone.utc).date().isoformat(),
                          "licence": licence(q["creation_date"]), "tags": q.get("tags", [])})
         print(f"draw in {y}: quota left {d.get('quota_remaining')}")
-    rows = [{"id": f"so{len(old) + i:03d}", **r} for i, r in enumerate(rows, 1)]
-    OUT.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in old + rows), encoding="utf-8")
-    print(len(rows), "new titles,", len(old) + len(rows), "in all ->", OUT)
+    rows = [{"id": f"{prefix}{len(old) + i:03d}", **r} for i, r in enumerate(rows, 1)]
+    out.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in old + rows), encoding="utf-8")
+    print(len(rows), "new titles,", len(old) + len(rows), "in all ->", out)
 
 
 if __name__ == "__main__":
-    import sys
-    main(int(sys.argv[1]) if len(sys.argv) > 1 else SEED, append="--append" in sys.argv)
+    import argparse
+    a = argparse.ArgumentParser()
+    a.add_argument("seed", type=int, nargs="?", default=SEED)
+    a.add_argument("--append", action="store_true")
+    a.add_argument("--out", type=Path, default=OUT)
+    a.add_argument("--draws", type=int, default=DRAWS)
+    a.add_argument("--exclude", nargs="*", default=[])
+    a.add_argument("--prefix", default="so")
+    x = a.parse_args()
+    main(x.seed, x.append, x.out, x.draws, x.exclude, x.prefix)
