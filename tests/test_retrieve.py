@@ -76,3 +76,22 @@ def test_router_keeps_top_groups_first():
 
 def test_tokens_drop_stopwords_and_plurals():
     assert tokens("What are the refunds for my Customers?") == ["refund", "customer"]
+
+
+def test_v2_stemmer_joins_inflections_and_keeps_short_words():
+    from tool_shortlist.text import stem_v2, tokens_v2
+    assert stem_v2("creating") == stem_v2("create") == stem_v2("created")
+    assert stem_v2("shipped") == "ship" and stem_v2("string") == "string" and stem_v2("need") == "need"
+    assert tokens_v2("redirectToCheckout") == ["redirect", "checkout"]
+
+
+def test_sdk_aliases_expand_whole_phrases_only():
+    from tool_shortlist import sdk_aliases
+    assert sdk_aliases.expand("pass metadata through redirectToCheckout").endswith("checkout session create")
+    assert sdk_aliases.expand("telements") == "telements"
+
+
+def test_fixed_strategies_build():
+    for name in retrieve.FIXED:
+        s = retrieve.build(name, CARDS, groups=1)
+        assert sorted(s.rank("creating a refund")) == list(range(len(CARDS)))

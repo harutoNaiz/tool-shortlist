@@ -11,8 +11,8 @@ import numpy as np
 from scipy import sparse
 from sklearn.feature_extraction.text import TfidfVectorizer
 
-from . import glossary
-from .text import camel_words, tokens
+from . import glossary, sdk_aliases
+from .text import camel_words, tokens, tokens_v2
 
 FIELDS = {
     "summary": ("summary",),
@@ -78,11 +78,12 @@ class Strategy:
 class BM25Strategy(Strategy):
     name = "bm25"
 
-    def __init__(self, docs: list, k1=1.2, b=0.75):
-        self.index = BM25([tokens(d) for d in docs], k1, b)
+    def __init__(self, docs: list, k1=1.2, b=0.75, tok=tokens):
+        self.tok = tok
+        self.index = BM25([tok(d) for d in docs], k1, b)
 
     def rank(self, text):
-        return _rank(self.index.scores(tokens(text))).tolist()
+        return _rank(self.index.scores(self.tok(text))).tolist()
 
 
 class CharStrategy(Strategy):
@@ -100,21 +101,21 @@ class RouterBM25(Strategy):
     """Stage 1 ranks resource groups by BM25 over each group's concatenated cards; stage 2 is BM25 inside them."""
     name = "router_bm25"
 
-    def __init__(self, docs: list, groups_of: list, groups: int = 3):
-        self.groups_k = groups
-        self.ops = BM25Strategy(docs)
+    def __init__(self, docs: list, groups_of: list, groups: int = 3, tok=tokens):
+        self.groups_k, self.tok = groups, tok
+        self.ops = BM25Strategy(docs, tok=tok)
         self.group_names = sorted(set(groups_of))
         gi = {g: n for n, g in enumerate(self.group_names)}
         member = [[] for _ in self.group_names]
         gdocs = [[] for _ in self.group_names]
         for i, (d, g) in enumerate(zip(docs, groups_of)):
             member[gi[g]].append(i)
-            gdocs[gi[g]] += tokens(d)
+            gdocs[gi[g]] += tok(d)
         self.members = [np.array(m) for m in member]
         self.index = BM25(gdocs)
 
     def rank(self, text):
-        q = tokens(text)
+        q = self.tok(text)
         chosen = _rank(self.index.scores(q))[:self.groups_k]
         inside = np.concatenate([self.members[g] for g in chosen])
         op_scores = self.ops.index.scores(q)
@@ -148,22 +149,38 @@ class Glossed(Strategy):
         return self.inner.rank(glossary.expand_request(text))
 
 
+class Fixed(Strategy):
+    """P8c fixes: the request gets SDK/client-concept aliases; the inner strategy was built with the v2 stemmer."""
+
+    def __init__(self, inner: Strategy):
+        self.inner, self.name = inner, inner.name + "+fix"
+
+    def rank(self, text):
+        return self.inner.rank(sdk_aliases.expand(text))
+
+
 def build(name: str, cards, fields="summary+path+desc+params", groups: int = 3) -> Strategy:
-    base, _, gloss = name.partition("+")
+    base, *mods = name.split("+")
+    if set(mods) - {"glossary", "fix"}:
+        raise ValueError(name)
+    gloss, fix = "glossary" in mods, "fix" in mods
+    tok = tokens_v2 if fix else tokens
     f = FIELDS[fields]
     docs = [card_text(c, f) + (" " + glossary.card_aliases(c) if gloss else "") for c in cards]
     if base == "bm25":
-        s = BM25Strategy(docs)
+        s = BM25Strategy(docs, tok=tok)
     elif base == "char":
         s = CharStrategy(docs)
     elif base == "router_bm25":
-        s = RouterBM25(docs, [c.group for c in cards], groups)
+        s = RouterBM25(docs, [c.group for c in cards], groups, tok=tok)
     elif base == "hybrid":
-        s = Hybrid(BM25Strategy(docs), CharStrategy(docs))
+        s = Hybrid(BM25Strategy(docs, tok=tok), CharStrategy(docs))
     else:
         raise ValueError(name)
-    return Glossed(s) if gloss else s
+    s = Glossed(s) if gloss else s
+    return Fixed(s) if fix else s
 
 
 STRATEGIES = ("bm25", "char", "router_bm25", "hybrid",
               "bm25+glossary", "char+glossary", "router_bm25+glossary", "hybrid+glossary")
+FIXED = ("bm25+glossary+fix", "router_bm25+glossary+fix", "hybrid+glossary+fix")  # P8c
