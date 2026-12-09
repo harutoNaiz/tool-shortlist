@@ -38,6 +38,7 @@ python -m tool_shortlist fetch      # Stripe's spec at a pinned commit, sha256-c
 python -m tool_shortlist eval       # every lexical strategy on all four splits, ~20 s on a laptop CPU
 ```
 
+CI runs this block literally from a fresh clone on every README change ([quickstart](.github/workflows/quickstart.yml)): 29 s on a GitHub runner, pip install included.
 The embedding baseline, the LLM tier and the tests are under [Run it](#run-it).
 
 ## Why the 88% didn't survive
