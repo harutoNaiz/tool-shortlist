@@ -1,10 +1,18 @@
 # tool-shortlist
 
-Stripe's public API has **612 operations**. An agent can't be shown all of them on every request: as compact tool
-definitions that is about 108,000 prompt tokens, roughly $0.32 per request on a frontier model. So something has to
-pick the ten or so tools the model actually sees. This repo measures how well cheap, CPU-only ways of picking do on
-329 requests written the way users talk, then checks the answer on 88 real developer questions
-from Stack Overflow that nobody on this project wrote, in two independent random draws.
+An agent can't be shown all 612 of Stripe's API operations: that's about 108,000 prompt tokens per request. So something
+cheap has to pick the ten it sees. This repo measures how well CPU-only pickers do on 329 user-style requests, and on
+88 real Stack Overflow questions nobody on the project wrote.
+
+```mermaid
+flowchart LR
+    SP[Stripe OpenAPI spec<br/>612 operations, pinned] --> TC[Tool cards]
+    U[Request:<br/>'customer wants their money back'] --> SL
+    TC --> SL[Shortlister: BM25, char n-grams,<br/>embeddings, + payments glossary]
+    SL --> K[Top 10 tools]
+    K --> LLM[LLM picks the call]
+    K --> EV[Scored: is the right tool in the 10?<br/>own requests vs Stack Overflow]
+```
 
 ## The headline: our own 88% does not survive real phrasing
 
@@ -20,6 +28,19 @@ Right tool in the top 10 (recall@10):
 | no shortlist: all 612 tools in the prompt (107,891 tokens) | always present | always present | always present |
 
 95% intervals on the Stack Overflow columns are about ±14 points, so differences of a few points there are noise.
+
+## Run it in 60 seconds
+
+```bash
+git clone https://github.com/harutoNaiz/tool-shortlist && cd tool-shortlist
+pip install -e ".[dev]"
+python -m tool_shortlist fetch      # Stripe's spec at a pinned commit, sha256-checked (not redistributed)
+python -m tool_shortlist eval       # every lexical strategy on all four splits, ~20 s on a laptop CPU
+```
+
+The embedding baseline, the LLM tier and the tests are under [Run it](#run-it).
+
+## Why the 88% didn't survive
 
 The glossary was frozen (pinned by a sha256 test) before any Stack Overflow title was fetched. On requests written
 for this repo it adds 62-66 points of top-10 recall; on real developer titles it adds 2-9 (draw 1) and -2 to +7
@@ -138,3 +159,9 @@ code are this repo's own, under the MIT licence. `tasks/stackoverflow_raw.jsonl`
 titles, which are user contributions licensed under CC BY-SA (2.5, 3.0 or 4.0 by post date). Each row keeps its
 question link and licence, and that file is shared under those terms, not MIT. This project isn't affiliated with Stripe, and no request was sent
 to Stripe's API.
+
+## AI assistance
+
+Built with Claude Code (Anthropic's coding agent), which wrote most of the code, experiments and docs. I set the
+goals and the rules it works under: synthetic or public data only, no number without a committed result behind it,
+real commit dates. Why each design choice was made is in [DECISIONS.md](DECISIONS.md).
