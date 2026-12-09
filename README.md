@@ -1,5 +1,7 @@
 # tool-shortlist
 
+[![ci](https://github.com/harutoNaiz/tool-shortlist/actions/workflows/ci.yml/badge.svg)](https://github.com/harutoNaiz/tool-shortlist/actions/workflows/ci.yml) [![quickstart](https://github.com/harutoNaiz/tool-shortlist/actions/workflows/quickstart.yml/badge.svg)](https://github.com/harutoNaiz/tool-shortlist/actions/workflows/quickstart.yml)
+
 An agent can't be shown all 612 of Stripe's API operations: that's about 108,000 prompt tokens per request. So something
 cheap has to pick the ten it sees. This repo measures how well CPU-only pickers do on 329 user-style requests, and on
 88 real Stack Overflow questions nobody on the project wrote.
