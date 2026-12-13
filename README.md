@@ -40,7 +40,7 @@ python -m tool_shortlist fetch      # Stripe's spec at a pinned commit, sha256-c
 python -m tool_shortlist eval       # every lexical strategy on all four splits, ~20 s on a laptop CPU
 ```
 
-CI runs this block literally from a fresh clone on every README change ([quickstart](.github/workflows/quickstart.yml)): 29 s on a GitHub runner, pip install included.
+CI runs this block literally from a fresh clone on every README change ([quickstart](.github/workflows/quickstart.yml)): 30-40 s on a GitHub runner, pip install included.
 The embedding baseline, the LLM tier and the tests are under [Run it](#run-it).
 
 ## Why the 88% didn't survive
@@ -70,18 +70,18 @@ for 32 SDK and client concepts. The fixes were committed and hash-pinned, *then*
 | router + glossary | +11.6 pts | +6.7 pts | -1.6 pts |
 | fused + glossary | +9.3 pts | +0.0 pts | +1.6 pts |
 
-**The fixes mostly don't carry over.** Ten points on the titles I read while writing them, roughly nothing on
-titles I hadn't seen. The aliases were a list of the specific things draw 1 happened to mention, and draw 2 mentions
+**The fixes mostly don't carry over.** Ten points on the titles I read while writing them, 0 to +7 points on
+titles I hadn't seen, within noise. The aliases were a list of the specific things draw 1 happened to mention, and draw 2 mentions
 different ones. Hand-written vocabulary fitted the data it was written from, twice now.
 
 ### Why not embeddings? Measured: on real phrasing they match everything above
 
 `BAAI/bge-small-en-v1.5` (MIT, 133 MB, onnxruntime on CPU, no torch), given no glossary, no aliases and no tuning,
 gets 69.8% and 60.0% top-10 on the two Stack Overflow draws: ahead of every lexical strategy not tuned on draw 1,
-within 5 points of the best one on draw 2, and the best top-20 of anything (88% and 80%). On our own requests it gets 39%, because those were written to avoid the API's
+tied with the best of them (60.0%) on draw 2, and the best top-20 of anything (88% and 80%). On our own requests it gets 39%, because those were written to avoid the API's
 words and the glossary was written by the same person. Fusing it with BM25 + glossary keeps most of both on our
 requests (72.7%) but adds nothing on draw 2. The price: about 15 ms per request against under 1 ms, a 31 s
-index build, and 677 MB peak memory against 250 MB (measured on a 2-CPU CI runner).
+index build, and 677 MB peak memory on a 2-CPU CI runner, against 251 MB for the lexical eval on a laptop.
 
 If I were shipping this, I would put embeddings first for developer traffic and keep the glossary only where the
 users are end users. Then I would measure on logged real requests, not on text written by the person who built the
@@ -92,13 +92,13 @@ retrieval. Sampling, labels and attribution: [DATASET.md](DATASET.md). Every num
 
 | how the shortlist is picked | top 1 | top 5 | top 10 | top 20 | prompt tokens at k=10 | p95 latency |
 |---|---|---|---|---|---|---|
-| BM25 over the tool cards | 7.8% | 14.8% | 22.7% | 28.9% | 2,491 | 0.2 ms |
-| BM25 + char n-gram TF-IDF (fused) | 5.5% | 14.1% | 23.4% | 29.7% | 2,538 | 2.8 ms |
-| BM25 + payments glossary | 43.0% | 71.1% | 88.3% | 93.8% | 2,100 | 0.3 ms |
-| fused + payments glossary (dev's pick) | 39.8% | 74.2% | 85.9% | 94.5% | 1,963 | 3.0 ms |
+| BM25 over the tool cards | 7.8% | 14.8% | 22.7% | 28.9% | 2,491 | 0.4 ms |
+| BM25 + char n-gram TF-IDF (fused) | 5.5% | 14.1% | 23.4% | 29.7% | 2,538 | 3.8 ms |
+| BM25 + payments glossary | 43.0% | 71.1% | 88.3% | 93.8% | 2,100 | 0.2 ms |
+| fused + payments glossary (dev's pick) | 39.8% | 74.2% | 85.9% | 94.5% | 1,963 | 4.7 ms |
 | no shortlist: all 612 tools in the prompt | (always present) | | | | 107,891 | none |
 
-Full tables (8 strategies, $ per 1,000 requests, confidence intervals, slices, dev tuning):
+Full tables (11 lexical strategies and the embedding baseline, $ per 1,000 requests, confidence intervals, slices, dev tuning):
 [results/RESULTS.md](results/RESULTS.md). Five real misses and why they happened: [FAILURES.md](FAILURES.md).
 
 ![recall vs prompt tokens](results/recall_vs_tokens.png)
