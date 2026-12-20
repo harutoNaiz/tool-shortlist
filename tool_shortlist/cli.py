@@ -4,13 +4,15 @@
   eval     retrieval strategies on dev, held-out and the Stack Overflow sets -> results/retrieval.json, misses.md
   embed    the bge-small embedding baseline (needs >= 1.5 GB free RAM) -> results/embedding.json
   llm      the LLM tier on the strategy dev chose; --picked runs both models in results/model_selection.json
+  choice   pre-registered LLM choice experiment, local Ollama model (docs/PROTOCOL_LLM_CHOICE.md)
+  choice-report  results/LLM_CHOICE.md from results/llm_choice/*.jsonl
   report   results/RESULTS.md and results/recall_vs_tokens.png
 """
 import argparse
 import json
 import sys
 
-from . import evaluate, report, spec, tier
+from . import choice, evaluate, report, spec, tier
 
 
 def main(argv=None):
@@ -22,6 +24,14 @@ def main(argv=None):
     sub.add_parser("eval")
     sub.add_parser("embed")
     sub.add_parser("report")
+    c = sub.add_parser("choice")
+    c.add_argument("--model", default="qwen3:4b-instruct")
+    c.add_argument("--base-url", default="http://localhost:11434/v1")
+    c.add_argument("--arm", required=True, choices=list(choice.ARMS))
+    c.add_argument("--set", required=True, choices=list(choice.SETS))
+    c.add_argument("--shard", default="1/1", help="K/N: every Nth request starting at K")
+    c.add_argument("--max-calls", type=int, default=10**9)
+    sub.add_parser("choice-report")
     q = sub.add_parser("llm")
     q.add_argument("--picked", action="store_true", help="run the small and frontier models from model_selection.json")
     q.add_argument("--model")
@@ -63,6 +73,12 @@ def main(argv=None):
                 s = tier.run(client, model, usd_in, usd_out, k=k, split=a.split, max_calls=a.max_calls)
                 print(json.dumps(s))
         report.build()
+    elif a.cmd == "choice":
+        print(json.dumps(choice.run(choice.Ollama(a.model, a.base_url), a.model, a.arm, a.set, a.shard, a.max_calls)))
+    elif a.cmd == "choice-report":
+        path = evaluate.RESULTS / "LLM_CHOICE.md"
+        path.write_text(choice.report_md(choice.load_rows()), encoding="utf-8")
+        print(path)
     elif a.cmd == "report":
         print(report.build())
 
