@@ -65,3 +65,25 @@ under about 15 points there is noise).
   ceiling arm. Candidate text is summary-level: some operations are close siblings (e.g. get vs list) that the
   summaries barely separate.
 - 128 held-out requests: a single arm's interval is about +/-8 points.
+
+## Results (added after the run; predictions above unchanged)
+
+Run [50629487626](https://github.com/harutoNaiz/tool-shortlist/actions/runs/50629487626), 12 jobs, all succeeded;
+model digest `0edcdef34593…` in every job. Raw rows: `results/llm_choice/` (864 rows); table: `results/LLM_CHOICE.md`.
+
+| # | prediction (held-out) | result |
+|---|---|---|
+| 1 | `glossary10` at least 35 points above `bm25_10` | **held.** 72.7% vs 18.8%: 53.9 points |
+| 2 | ceiling arm at least 85%, and `glossary10` at least 5 points below it | **held.** 93.0%; `glossary10` 20.3 points below |
+| 3 | `glossary30` within 5 points of `glossary10` | **held, narrowly.** 68.0% vs 72.7%: 4.7 points (87 vs 93 of 128) |
+
+Not predicted, reported only:
+
+- Given that the right operation was offered, the model chose it 82.3% of the time from the glossary top 10, 82.8%
+  from plain BM25's top 10, 93.0% among random distractors and 69.0% from the glossary top 30. Longer lists of
+  close neighbours cost about as much in choosing as they gain in recall.
+- Stack Overflow draws: the glossary arm's edge over plain BM25 is +4.6 points on draw 1 and -6.7 on draw 2, inside
+  the noise for n=43 and 45. Top 30 is +14.0 and +11.1 points over top 10 there, also under the ~15-point noise
+  level stated above.
+- Invalid answers: 0 replies without JSON; 7 of 864 named an operation that was not in the list (scored wrong).
+- Median latency on the CPU runner: 7.3 s (glossary top 10) vs 56.9 s (top 30) on held-out.

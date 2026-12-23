@@ -114,10 +114,26 @@ Full tables (11 lexical strategies and the embedding baseline, $ per 1,000 reque
    then a refund. At best 36% of multi-step requests (BM25 + glossary; 14% for dev's pick) get every step into one
    top-10 shortlist. An agent should retrieve again after each step, not once per request.
 
-**LLM tier: not measured yet.** A model gets the request plus the top-10 tools and must call one, with the right
-arguments for the 166 requests that carry them. The rows exist and are stubbed with their ceiling (85.9%, the share of
-held-out requests whose tool is in the shortlist). They fill in with one command once a key is set (below). No
-number in this README comes from an LLM.
+**Does a model then pick the right tool? Measured with a small local model.** qwen3:4b-instruct on a CPU runner
+(temperature 0, one pass) gets the request and a list of operations (id, method, path, summary) and must name one
+([protocol, written before the run](docs/PROTOCOL_LLM_CHOICE.md); [full results](results/LLM_CHOICE.md)). Held-out
+requests (128):
+
+| list given to the model | right operation in the list | model chose right |
+|---|---|---|
+| BM25 + glossary, top 10 | 88.3% | **72.7%** |
+| plain BM25, top 10 | 22.7% | **18.8%** |
+| the right one + 9 random operations (ceiling) | 100% | **93.0%** |
+| BM25 + glossary, top 30 | 98.4% | **68.0%** |
+
+All three pre-registered predictions held, the third narrowly (top 30 is 4.7 points below top 10; the limit was 5,
+and each number's interval is about +/-8). What it adds to the retrieval numbers: retrieved neighbours are harder to
+tell apart than random ones (82% chosen right when the answer is in the top 10, against 93% among random
+distractors), and a 30-item list puts the answer in front of the model 98% of the time but it picks it only 69% of
+those times, so nothing is gained and the median call takes about 57 s instead of 7 s on this CPU. On the Stack
+Overflow draws (43 and 45 requests) the glossary's edge disappears (46.5% vs 41.9%, 28.9% vs 35.6%), as it did for
+retrieval; those gaps are inside the noise. Not measured: arguments, and any other model or prompt. The key-based LLM
+tier below (small and frontier models through OpenRouter) is still not run.
 
 ## Run it
 
